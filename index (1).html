@@ -1,0 +1,1805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2025-26 Topps Cosmic Chrome Basketball — Card Vault</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;500;600;700;800;900&family=Inter+Tight:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#000000;
+    --surface:#0d1122;
+    --surface-2:#141a30;
+    --line:#1d2440;
+    --line-soft:#161b2e;
+    --text:#e8ebf5;
+    --text-dim:#8a91b0;
+    --text-faint:#535a78;
+    --chrome:linear-gradient(180deg,#f4f6ff 0%,#b9c2da 45%,#7a849f 55%,#e2e7f5 100%);
+    --refractor:linear-gradient(90deg,#c5e8ff 0%,#b388ff 18%,#56c3ff 32%,#5cffb1 50%,#ffe066 66%,#ff8a3d 82%,#ff3d5e 100%);
+    --base:#5cb1ff;
+    --inserts:#f5a623;
+    --autos:#ff5a7a;
+    --gold:#e8b94a;
+    --radius:14px;
+    --radius-sm:8px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter Tight',system-ui,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.5;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* Cosmic background */
+  .cosmos{
+    position:fixed;inset:0;z-index:-2;pointer-events:none;
+    background:#000;
+  }
+  .stars{
+    position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background-image:
+      radial-gradient(1px 1px at 23% 17%, #fff, transparent),
+      radial-gradient(1px 1px at 67% 81%, #fff, transparent),
+      radial-gradient(2px 2px at 42% 33%, #b9c2da, transparent),
+      radial-gradient(1px 1px at 88% 12%, #fff, transparent),
+      radial-gradient(1px 1px at 14% 64%, #c5e8ff, transparent),
+      radial-gradient(1px 1px at 76% 47%, #fff, transparent),
+      radial-gradient(2px 2px at 31% 91%, #b388ff, transparent),
+      radial-gradient(1px 1px at 55% 6%, #fff, transparent),
+      radial-gradient(1px 1px at 92% 73%, #ffe066, transparent),
+      radial-gradient(1px 1px at 8% 28%, #fff, transparent);
+    opacity:.7;
+  }
+  .stars::after{
+    content:"";position:absolute;inset:0;
+    background-image:
+      radial-gradient(1px 1px at 12% 55%, rgba(255,255,255,.7), transparent),
+      radial-gradient(1px 1px at 48% 18%, rgba(255,255,255,.5), transparent),
+      radial-gradient(1px 1px at 71% 92%, rgba(197,232,255,.7), transparent),
+      radial-gradient(1px 1px at 28% 78%, rgba(179,136,255,.7), transparent);
+    opacity:.45;
+    animation: twinkle 6s ease-in-out infinite alternate;
+  }
+  @keyframes twinkle{ 0%{opacity:.2} 100%{opacity:.6} }
+
+  /* Top bar */
+  .topbar{
+    position:sticky;top:0;z-index:50;
+    backdrop-filter:blur(20px) saturate(140%);
+    -webkit-backdrop-filter:blur(20px) saturate(140%);
+    background:rgba(5,6,12,.78);
+    border-bottom:1px solid var(--line-soft);
+  }
+  .topbar-inner{
+    max-width:1320px;margin:0 auto;
+    padding:14px 28px;
+    display:flex;align-items:center;gap:32px;
+  }
+  .brand{
+    display:flex;align-items:center;gap:10px;
+    font-family:'Unbounded',sans-serif;
+    font-weight:600;
+    font-size:14px;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    text-decoration:none;
+    color:var(--text);
+  }
+  .brand-mark{
+    width:24px;height:24px;border-radius:50%;
+    background:var(--refractor);
+    box-shadow:0 0 24px rgba(179,136,255,.5);
+    position:relative;
+  }
+  .brand-mark::after{
+    content:"";position:absolute;inset:5px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #fff 0%, #0d1122 70%);
+  }
+  .navlinks{
+    display:flex;gap:4px;margin-left:auto;flex-wrap:wrap;
+  }
+  .navlinks a{
+    color:var(--text-dim);text-decoration:none;
+    padding:8px 14px;border-radius:99px;
+    font-size:13px;font-weight:500;
+    transition:color .15s, background .15s;
+  }
+  .navlinks a:hover{color:var(--text);background:var(--surface-2)}
+  .navlinks a.active{color:var(--text);background:var(--surface-2)}
+
+  /* Page layout */
+  main{max-width:1320px;margin:0 auto;padding:0 28px 80px}
+  .crumb{
+    margin-top:24px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--text-faint);
+  }
+  .crumb a{color:var(--text-dim);text-decoration:none}
+  .crumb a:hover{color:var(--text)}
+
+  /* Hero */
+  .hero{ padding:64px 0 48px; }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--text-dim);
+    padding:6px 14px;border-radius:99px;
+    border:1px solid var(--line);
+    background:rgba(20,26,48,.4);
+    margin-bottom:28px;
+  }
+  .eyebrow::before{
+    content:"";width:6px;height:6px;border-radius:50%;
+    background:#5cffb1;
+    box-shadow:0 0 8px #5cffb1;
+    animation:pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse{ 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(.9)} }
+  h1.title{
+    font-family:'Unbounded',sans-serif;
+    font-weight:800;
+    font-size:clamp(38px, 5.8vw, 76px);
+    line-height:1.02;
+    letter-spacing:-.025em;
+    text-transform:uppercase;
+    margin-bottom:24px;
+  }
+  h1.title .chrome{
+    background:var(--chrome);
+    -webkit-background-clip:text;background-clip:text;
+    color:transparent;
+    filter:drop-shadow(0 1px 8px rgba(197,232,255,.15));
+  }
+  h1.title .rainbow{
+    background:var(--refractor);
+    -webkit-background-clip:text;background-clip:text;
+    color:transparent;
+    filter:drop-shadow(0 2px 14px rgba(179,136,255,.2));
+  }
+  .lede{
+    max-width:620px;
+    color:var(--text-dim);
+    font-size:17px;
+    line-height:1.55;
+    margin-bottom:36px;
+  }
+  .stat-row{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+    gap:1px;
+    background:var(--line-soft);
+    border:1px solid var(--line-soft);
+    border-radius:var(--radius);
+    overflow:hidden;
+  }
+  .stat{
+    background:var(--surface);
+    padding:20px 22px;
+  }
+  .stat-num{
+    font-family:'Unbounded',sans-serif;
+    font-weight:500;
+    font-size:34px;
+    line-height:1;
+    letter-spacing:-.02em;
+    margin-bottom:8px;
+  }
+  .stat-label{
+    font-family:'JetBrains Mono',monospace;
+    font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--text-faint);
+  }
+
+  /* Section heads */
+  .section-head{
+    display:flex;align-items:flex-end;justify-content:space-between;
+    gap:24px;flex-wrap:wrap;
+    margin:64px 0 28px;
+    padding-bottom:20px;
+    border-bottom:1px solid var(--line-soft);
+  }
+  .section-head .label{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--text-faint);
+    margin-bottom:8px;
+  }
+  .section-head h2{
+    font-family:'Unbounded',sans-serif;
+    font-weight:400;
+    font-size:clamp(26px,3.6vw,40px);
+    letter-spacing:-.02em;
+    line-height:1.05;
+  }
+  .section-head .meta{
+    color:var(--text-dim);
+    font-size:13px;
+    font-family:'JetBrains Mono',monospace;
+  }
+
+  /* Team tile grid */
+  .team-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+    gap:14px;
+  }
+  .team-tile{
+    display:flex;flex-direction:column;
+    padding:18px 20px 20px;
+    background:var(--surface);
+    border:1px solid var(--line-soft);
+    border-left:3px solid var(--base);
+    border-radius:var(--radius-sm);
+    text-decoration:none;color:inherit;
+    transition:transform .15s, border-color .15s, background .15s, box-shadow .15s;
+  }
+  .team-tile:hover{
+    transform:translateY(-2px);
+    background:var(--surface-2);
+    border-color:#2a335a;
+    box-shadow:0 8px 24px -8px rgba(86,103,255,.25);
+  }
+  .team-tile-top{
+    display:flex;align-items:flex-start;justify-content:space-between;
+    gap:12px;margin-bottom:16px;
+  }
+  .team-name{
+    font-family:'Unbounded',sans-serif;
+    font-weight:400;
+    font-size:15px;
+    line-height:1.25;
+    letter-spacing:-.01em;
+    max-width:60%;
+  }
+  .team-count{
+    text-align:right;flex-shrink:0;
+  }
+  .team-count-num{
+    font-family:'Unbounded',sans-serif;
+    font-weight:500;
+    font-size:32px;
+    line-height:1;
+    letter-spacing:-.02em;
+  }
+  .team-count-label{
+    display:block;margin-top:4px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:9px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--text-faint);
+  }
+  .team-breakdown{
+    font-size:12.5px;line-height:1.55;
+    font-family:'JetBrains Mono',monospace;
+  }
+  .team-breakdown .seg{font-weight:600}
+  .team-breakdown .sep{color:var(--text-faint);margin:0 6px}
+  .seg.base{color:var(--base)}
+  .seg.inserts{color:var(--inserts)}
+  .seg.autos{color:var(--autos)}
+
+  /* Section nav (home page) */
+  .section-nav{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:12px;
+  }
+  .section-link{
+    display:block;
+    padding:22px 24px;
+    background:var(--surface);
+    border:1px solid var(--line-soft);
+    border-radius:var(--radius-sm);
+    text-decoration:none;color:inherit;
+    transition:all .15s;
+    position:relative;
+    overflow:hidden;
+  }
+  .section-link::before{
+    content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
+    background:var(--refractor);opacity:.7;
+  }
+  .section-link:hover{
+    background:var(--surface-2);
+    border-color:#2a335a;
+    transform:translateY(-1px);
+  }
+  .section-link .sl-label{
+    font-family:'JetBrains Mono',monospace;
+    font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--text-faint);margin-bottom:6px;
+  }
+  .section-link .sl-title{
+    font-family:'Unbounded',sans-serif;
+    font-weight:500;
+    font-size:18px;
+    letter-spacing:-.01em;
+    margin-bottom:4px;
+  }
+  .section-link .sl-meta{
+    font-size:12px;color:var(--text-dim);
+  }
+  .section-link .sl-arrow{
+    position:absolute;right:20px;top:24px;
+    color:var(--text-faint);font-size:18px;
+    transition:transform .15s, color .15s;
+  }
+  .section-link:hover .sl-arrow{transform:translateX(3px);color:var(--text)}
+
+  /* Team detail page */
+  .team-hero{
+    display:flex;justify-content:space-between;align-items:flex-end;
+    gap:24px;flex-wrap:wrap;
+    padding:48px 0 28px;
+    border-bottom:1px solid var(--line-soft);
+    margin-bottom:36px;
+  }
+  .team-hero h1{
+    font-family:'Unbounded',sans-serif;
+    font-weight:400;
+    font-size:clamp(34px,5vw,56px);
+    letter-spacing:-.02em;
+    line-height:1.02;
+  }
+  .team-hero .team-pill{
+    padding:8px 16px;border-radius:99px;
+    background:var(--surface);border:1px solid var(--line);
+    font-size:13px;color:var(--text-dim);font-weight:500;
+  }
+  .team-section{
+    margin-bottom:48px;
+  }
+  .team-section h3{
+    font-family:'Unbounded',sans-serif;
+    font-weight:500;
+    font-size:20px;letter-spacing:-.01em;
+    margin-bottom:16px;
+    display:flex;align-items:center;gap:12px;
+  }
+  .team-section h3 .cat-dot{
+    width:8px;height:8px;border-radius:50%;
+  }
+  .cat-dot.base{background:var(--base)}
+  .cat-dot.inserts{background:var(--inserts)}
+  .cat-dot.autos{background:var(--autos)}
+  .team-section h3 .cat-count{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;font-weight:400;
+    color:var(--text-faint);
+    margin-left:auto;
+  }
+
+  /* Card list rows */
+  .row-list{
+    border:1px solid var(--line-soft);
+    border-radius:var(--radius);
+    overflow:hidden;
+    background:var(--surface);
+  }
+  .row{
+    display:grid;
+    grid-template-columns:80px 1fr auto;
+    gap:16px;align-items:center;
+    padding:12px 18px;
+    border-bottom:1px solid var(--line-soft);
+    transition:background .12s;
+  }
+  .row:last-child{border-bottom:none}
+  .row:hover{background:rgba(20,26,48,.6)}
+  .row .num{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    color:var(--text-faint);
+    letter-spacing:.04em;
+  }
+  .row .name{
+    font-weight:600;font-size:14px;
+  }
+  .row .name .rc{
+    display:inline-block;
+    margin-left:8px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:9px;letter-spacing:.08em;
+    padding:2px 5px;
+    background:rgba(92,255,177,.1);
+    border:1px solid rgba(92,255,177,.3);
+    color:#5cffb1;
+    border-radius:3px;
+    vertical-align:middle;
+  }
+  .row .meta{
+    font-size:12px;
+    color:var(--text-dim);
+    font-family:'JetBrains Mono',monospace;
+    text-align:right;
+  }
+
+  /* Toolbar */
+  .toolbar{
+    display:flex;gap:12px;flex-wrap:wrap;
+    margin-bottom:20px;
+    align-items:center;
+  }
+  .search{
+    flex:1;min-width:240px;
+    position:relative;
+  }
+  .search input{
+    width:100%;
+    padding:12px 16px 12px 42px;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius-sm);
+    color:var(--text);
+    font:inherit;font-size:14px;
+    transition:border-color .15s;
+  }
+  .search input:focus{outline:none;border-color:#5cffb1}
+  .search::before{
+    content:"";
+    position:absolute;left:14px;top:50%;transform:translateY(-50%);
+    width:14px;height:14px;
+    background:no-repeat center/contain url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a91b0' stroke-width='2'><circle cx='11' cy='11' r='7'/><path d='M21 21l-4.3-4.3'/></svg>");
+    pointer-events:none;
+  }
+  .toggle-group{
+    display:flex;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius-sm);
+    padding:3px;
+  }
+  .toggle-group button{
+    background:none;border:none;color:var(--text-dim);
+    padding:8px 14px;border-radius:6px;
+    font:inherit;font-size:12px;font-weight:500;
+    cursor:pointer;transition:all .15s;
+  }
+  .toggle-group button.active{
+    background:var(--surface-2);
+    color:var(--text);
+  }
+
+  /* Card grid */
+  .card-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+    gap:10px;
+  }
+  .card{
+    position:relative;
+    background:var(--surface);
+    border:1px solid var(--line-soft);
+    border-radius:var(--radius-sm);
+    padding:14px 16px;
+    transition:border-color .15s, transform .15s, background .15s;
+    overflow:hidden;
+  }
+  .card:hover{
+    border-color:#2a335a;
+    background:var(--surface-2);
+    transform:translateY(-1px);
+  }
+  .card-num{
+    font-family:'JetBrains Mono',monospace;
+    font-size:10px;letter-spacing:.08em;
+    color:var(--text-faint);
+    margin-bottom:4px;
+  }
+  .card-name{
+    font-weight:600;font-size:14px;
+    margin-bottom:2px;line-height:1.25;
+  }
+  .card-team{ font-size:12px; color:var(--text-dim); }
+  .rc-badge{
+    position:absolute;top:10px;right:10px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:9px;font-weight:600;letter-spacing:.08em;
+    padding:3px 6px;
+    background:rgba(92,255,177,.12);
+    border:1px solid rgba(92,255,177,.4);
+    color:#5cffb1;border-radius:4px;
+  }
+  .card.rookie{
+    background:linear-gradient(180deg, rgba(92,255,177,.04) 0%, var(--surface) 60%);
+  }
+
+  /* Tabs */
+  .tabs{
+    display:flex;gap:4px;flex-wrap:wrap;
+    margin-bottom:24px;
+  }
+  .tab{
+    background:var(--surface);
+    border:1px solid var(--line);
+    color:var(--text-dim);
+    padding:10px 16px;
+    border-radius:var(--radius-sm);
+    font:inherit;font-size:13px;font-weight:500;
+    cursor:pointer;
+    white-space:nowrap;
+    display:inline-flex;align-items:center;gap:10px;
+    transition:all .15s;
+  }
+  .tab:hover{color:var(--text);border-color:#2a335a}
+  .tab.active{
+    background:var(--surface-2);color:var(--text);
+    background-image:linear-gradient(var(--surface-2),var(--surface-2)), var(--refractor);
+    background-origin:border-box;
+    background-clip:padding-box, border-box;
+    border:1px solid transparent;
+  }
+  .tab .badge{
+    font-family:'JetBrains Mono',monospace;
+    font-size:10px;color:var(--text-faint);
+    background:rgba(0,0,0,.3);
+    padding:2px 6px;border-radius:4px;
+  }
+  .tab.active .badge{color:var(--text-dim)}
+
+  .insert-header{
+    display:flex;justify-content:space-between;align-items:flex-start;
+    gap:24px;flex-wrap:wrap;
+    margin-bottom:24px;
+    padding:20px 24px;
+    background:var(--surface);
+    border:1px solid var(--line-soft);
+    border-radius:var(--radius);
+  }
+  .insert-header h3{
+    font-family:'Unbounded',sans-serif;
+    font-weight:500;font-size:22px;
+    letter-spacing:-.01em;margin-bottom:4px;
+  }
+  .insert-header .code{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;color:var(--text-faint);
+    letter-spacing:.12em;
+  }
+  .odds-pill{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:6px 12px;border-radius:99px;
+    background:rgba(232,185,74,.1);
+    border:1px solid rgba(232,185,74,.3);
+    color:var(--gold);
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;font-weight:600;
+  }
+  .odds-pill::before{
+    content:"";width:6px;height:6px;border-radius:50%;
+    background:var(--gold);
+  }
+
+  /* Odds table */
+  .table-wrap{
+    border:1px solid var(--line-soft);
+    border-radius:var(--radius);
+    overflow:hidden;background:var(--surface);
+  }
+  table{ width:100%; border-collapse:collapse; font-size:13px; }
+  th{
+    background:var(--surface-2);text-align:left;
+    padding:12px 16px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:10px;font-weight:600;
+    letter-spacing:.14em;text-transform:uppercase;
+    color:var(--text-dim);
+    border-bottom:1px solid var(--line);
+    position:sticky;top:0;cursor:pointer;user-select:none;
+  }
+  th:hover{color:var(--text)}
+  th.sorted::after{content:" ↓";color:var(--text-faint)}
+  th.sorted.asc::after{content:" ↑"}
+  td{
+    padding:11px 16px;
+    border-bottom:1px solid var(--line-soft);
+  }
+  tr:last-child td{border-bottom:none}
+  tr:hover td{background:rgba(20,26,48,.5)}
+  td.mono{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;color:var(--text-dim);
+  }
+  td.team-cell{color:var(--text-dim);font-size:12px}
+
+  /* Parallels */
+  .parallel-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(180px,1fr));
+    gap:12px;
+  }
+  .swatch{
+    background:var(--surface);
+    border:1px solid var(--line-soft);
+    border-radius:var(--radius-sm);
+    padding:16px;
+    transition:transform .15s, border-color .15s;
+  }
+  .swatch:hover{transform:translateY(-2px);border-color:#2a335a}
+  .swatch-color{
+    height:48px;border-radius:6px;margin-bottom:12px;
+    border:1px solid rgba(255,255,255,.08);
+    position:relative;overflow:hidden;
+  }
+  .swatch-color::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(135deg, rgba(255,255,255,.25) 0%, transparent 40%, transparent 60%, rgba(255,255,255,.1) 100%);
+  }
+  .swatch-name{ font-weight:600;font-size:13px;margin-bottom:2px; }
+  .swatch-odds{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;color:var(--text-faint);
+  }
+
+  .empty{
+    padding:60px 20px;text-align:center;
+    color:var(--text-faint);
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;
+  }
+
+  /* Footer */
+  footer{
+    max-width:1320px;margin:80px auto 0;
+    padding:32px 28px 60px;
+    border-top:1px solid var(--line-soft);
+    color:var(--text-faint);font-size:12px;
+    display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
+  }
+  footer .disclaimer{
+    max-width:680px;line-height:1.6;
+    font-family:'JetBrains Mono',monospace;
+    font-size:10px;letter-spacing:.04em;
+  }
+
+  /* View transitions */
+  .view{ animation: viewIn .25s ease-out; }
+  @keyframes viewIn{ from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:translateY(0)} }
+
+  /* Responsive */
+  @media (max-width:720px){
+    .topbar-inner{padding:12px 16px;gap:12px}
+    .navlinks{margin-left:0;gap:2px}
+    .navlinks a{padding:6px 10px;font-size:12px}
+    main{padding:0 16px 48px}
+    .hero{padding:36px 0 28px}
+    .section-head{margin-top:48px}
+    .team-grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+    .row{grid-template-columns:64px 1fr auto;gap:10px;padding:11px 14px}
+    .card-grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));}
+    td,th{padding:10px 12px}
+  }
+</style>
+</head>
+<body>
+
+<div class="cosmos"></div>
+<div class="stars"></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="#/" class="brand">
+      <span class="brand-mark"></span>
+      <span>Card Vault</span>
+    </a>
+    <nav class="navlinks" id="nav">
+      <a href="#/" data-route="home">Teams</a>
+      <a href="#/base" data-route="base">Base</a>
+      <a href="#/inserts" data-route="inserts">Inserts</a>
+      <a href="#/autographs" data-route="autographs">Autographs</a>
+      <a href="#/odds" data-route="odds">Odds</a>
+      <a href="#/parallels" data-route="parallels">Parallels</a>
+    </nav>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer>
+  <div class="disclaimer">
+    Checklists and odds reflect Topps' published configuration at the time of production for the 2025-26 Topps Cosmic Chrome Basketball release. Actual contents and odds may vary, and inclusion of a subject does not guarantee that it will appear in every parallel or variation.
+  </div>
+  <div>
+    <div style="color:var(--text-dim);margin-bottom:4px">Card Vault</div>
+    <div>Built for collectors · 2025-26</div>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   DATA
+   ============================================================ */
+
+const BASE = [
+  [1,"Jaren Jackson Jr.","Memphis Grizzlies",0],[2,"RJ Barrett","Toronto Raptors",0],
+  [3,"Quentin Grimes","Philadelphia 76ers",0],[4,"Jaden McDaniels","Minnesota Timberwolves",0],
+  [5,"Buddy Hield","Golden State Warriors",0],[6,"Jaime Jaquez Jr.","Miami Heat",0],
+  [7,"Cedric Coward","Memphis Grizzlies",1],[8,"Jalen Brunson","New York Knicks",0],
+  [9,"Ivica Zubac","Los Angeles Clippers",0],[10,"Dereck Lively II","Dallas Mavericks",0],
+  [11,"Shai Gilgeous-Alexander","Oklahoma City Thunder",0],[12,"Cooper Flagg","Dallas Mavericks",1],
+  [13,"Ryan Kalkbrenner","Charlotte Hornets",1],[14,"Christian Braun","Denver Nuggets",0],
+  [15,"Trae Young","Atlanta Hawks",0],[16,"Kris Murray","Portland Trail Blazers",0],
+  [17,"Khaman Maluach","Phoenix Suns",1],[18,"Stephen Curry","Golden State Warriors",0],
+  [19,"Lonzo Ball","Chicago Bulls",0],[20,"Anthony Black","Orlando Magic",0],
+  [21,"Jaden Ivey","Detroit Pistons",0],[22,"Klay Thompson","Dallas Mavericks",0],
+  [23,"Keegan Murray","Sacramento Kings",0],[24,"Bennedict Mathurin","Indiana Pacers",0],
+  [25,"Jeremy Sochan","San Antonio Spurs",0],[26,"Alex Sarr","Washington Wizards",0],
+  [27,"Jonathan Kuminga","Golden State Warriors",0],[28,"Joel Embiid","Philadelphia 76ers",0],
+  [29,"Jalen Johnson","Atlanta Hawks",0],[30,"Stephon Castle","San Antonio Spurs",0],
+  [31,"Kam Jones","Indiana Pacers",1],[32,"Jamal Murray","Denver Nuggets",0],
+  [33,"Jalen Green","Houston Rockets",0],[34,"Grant Williams","Charlotte Hornets",0],
+  [35,"VJ Edgecombe","Philadelphia 76ers",1],[36,"OG Anunoby","New York Knicks",0],
+  [37,"Dyson Daniels","Atlanta Hawks",0],[38,"Jayson Tatum","Boston Celtics",0],
+  [39,"Egor Dëmin","Brooklyn Nets",1],[40,"Adou Thiero","Los Angeles Lakers",1],
+  [41,"DeMar DeRozan","Sacramento Kings",0],[42,"Franz Wagner","Orlando Magic",0],
+  [43,"Russell Westbrook","Denver Nuggets",0],[44,"Alperen Şengün","Houston Rockets",0],
+  [45,"Dejounte Murray","New Orleans Pelicans",0],[46,"Pascal Siakam","Indiana Pacers",0],
+  [47,"Paolo Banchero","Orlando Magic",0],[48,"Nikola Jović","Miami Heat",0],
+  [49,"Jeremiah Fears","New Orleans Pelicans",1],[50,"Mark Williams","Charlotte Hornets",0],
+  [51,"Scotty Pippen Jr.","Memphis Grizzlies",0],[52,"Zaccharie Risacher","Atlanta Hawks",0],
+  [53,"Thomas Sorber","Oklahoma City Thunder",1],[54,"Naz Reid","Minnesota Timberwolves",0],
+  [55,"Matas Buzelis","Chicago Bulls",0],[56,"Gary Trent Jr.","Milwaukee Bucks",0],
+  [57,"Tyrese Maxey","Philadelphia 76ers",0],[58,"Tyler Herro","Miami Heat",0],
+  [59,"Andrew Nembhard","Indiana Pacers",0],[60,"Michael Porter Jr.","Denver Nuggets",0],
+  [61,"Drake Powell","Brooklyn Nets",1],[62,"DaRon Holmes II","Denver Nuggets",0],
+  [63,"Aaron Gordon","Denver Nuggets",0],[64,"Trey Murphy III","New Orleans Pelicans",0],
+  [65,"Max Christie","Dallas Mavericks",0],[66,"Luka Dončić","Los Angeles Lakers",0],
+  [67,"Ryan Dunn","Phoenix Suns",0],[68,"Payton Pritchard","Boston Celtics",0],
+  [69,"Bradley Beal","Phoenix Suns",0],[70,"Noa Essengue","Chicago Bulls",1],
+  [71,"Deni Avdija","Portland Trail Blazers",0],[72,"Brandon Miller","Charlotte Hornets",0],
+  [73,"Yang Hansen","Portland Trail Blazers",1],[74,"Evan Mobley","Cleveland Cavaliers",0],
+  [75,"Alijah Martin","Toronto Raptors",1],[76,"Cole Anthony","Orlando Magic",0],
+  [77,"Rui Hachimura","Los Angeles Lakers",0],[78,"James Harden","Los Angeles Clippers",0],
+  [79,"Josh Hart","New York Knicks",0],[80,"Mikal Bridges","New York Knicks",0],
+  [81,"Domantas Sabonis","Sacramento Kings",0],[82,"Ben Saraf","Brooklyn Nets",1],
+  [83,"Kawhi Leonard","Los Angeles Clippers",0],[84,"Donte DiVincenzo","Minnesota Timberwolves",0],
+  [85,"Jared McCain","Philadelphia 76ers",0],[86,"Zach Collins","Chicago Bulls",0],
+  [87,"Asa Newell","Atlanta Hawks",1],[88,"Malik Monk","Sacramento Kings",0],
+  [89,"Zach LaVine","Sacramento Kings",0],[90,"Tyrese Haliburton","Indiana Pacers",0],
+  [91,"Jakob Poeltl","Toronto Raptors",0],[92,"Derik Queen","New Orleans Pelicans",1],
+  [93,"Gradey Dick","Toronto Raptors",0],[94,"Jaxson Hayes","Los Angeles Lakers",0],
+  [95,"Nikola Jokić","Denver Nuggets",0],[96,"Myles Turner","Indiana Pacers",0],
+  [97,"Kasparas Jakučionis","Miami Heat",1],[98,"Kyshawn George","Washington Wizards",0],
+  [99,"Nique Clifford","Sacramento Kings",1],[100,"Collin Murray-Boyles","Toronto Raptors",1],
+  [101,"Darius Garland","Cleveland Cavaliers",0],[102,"Donovan Mitchell","Cleveland Cavaliers",0],
+  [103,"Alex Caruso","Oklahoma City Thunder",0],[104,"Walter Clayton Jr.","Utah Jazz",1],
+  [105,"Derrick White","Boston Celtics",0],[106,"Tobias Harris","Detroit Pistons",0],
+  [107,"Khris Middleton","Washington Wizards",0],[108,"Kyle Kuzma","Milwaukee Bucks",0],
+  [109,"Paul George","Philadelphia 76ers",0],[110,"Danny Wolf","Brooklyn Nets",1],
+  [111,"Draymond Green","Golden State Warriors",0],[112,"Jaylen Brown","Boston Celtics",0],
+  [113,"Terrence Shannon Jr.","Minnesota Timberwolves",0],[114,"Jabari Smith Jr.","Houston Rockets",0],
+  [115,"Tre Johnson III","Washington Wizards",1],[116,"Yanic Konan-Niederhäuser","Los Angeles Clippers",1],
+  [117,"Andrew Wiggins","Miami Heat",0],[118,"Josh Giddey","Chicago Bulls",0],
+  [119,"Will Riley","Washington Wizards",1],[120,"Walker Kessler","Utah Jazz",0],
+  [121,"John Tonje","Utah Jazz",1],[122,"Naji Marshall","Dallas Mavericks",0],
+  [123,"De'Aaron Fox","San Antonio Spurs",0],[124,"LaMelo Ball","Charlotte Hornets",0],
+  [125,"Johni Broome","Philadelphia 76ers",1],[126,"Chet Holmgren","Oklahoma City Thunder",0],
+  [127,"Micah Peavy","New Orleans Pelicans",1],[128,"Jamir Watkins","Washington Wizards",1],
+  [129,"Damian Lillard","Milwaukee Bucks",0],[130,"Jalen Williams","Oklahoma City Thunder",0],
+  [131,"Ja Morant","Memphis Grizzlies",0],[132,"Bam Adebayo","Miami Heat",0],
+  [133,"Maxime Raynaud","Sacramento Kings",1],[134,"Ausar Thompson","Detroit Pistons",0],
+  [135,"Ayo Dosunmu","Chicago Bulls",0],[136,"Fred VanVleet","Houston Rockets",0],
+  [137,"Cade Cunningham","Detroit Pistons",0],[138,"Max Strus","Cleveland Cavaliers",0],
+  [139,"Carter Bryant","San Antonio Spurs",1],[140,"Tyrese Proctor","Cleveland Cavaliers",1],
+  [141,"Coby White","Chicago Bulls",0],[142,"Al Horford","Boston Celtics",0],
+  [143,"Kristaps Porziņģis","Boston Celtics",0],[144,"Jase Richardson","Orlando Magic",1],
+  [145,"Anthony Davis","Dallas Mavericks",0],[146,"Chris Paul","San Antonio Spurs",0],
+  [147,"Koby Brea","Phoenix Suns",1],[148,"Julius Randle","Minnesota Timberwolves",0],
+  [149,"Victor Wembanyama","San Antonio Spurs",0],[150,"Cam Thomas","Brooklyn Nets",0],
+  [151,"Anfernee Simons","Portland Trail Blazers",0],[152,"Brooks Barnhizer","Oklahoma City Thunder",1],
+  [153,"Liam McNeeley","Charlotte Hornets",1],[154,"Brandin Podziemski","Golden State Warriors",0],
+  [155,"Bobby Portis","Milwaukee Bucks",0],[156,"Sion James","Charlotte Hornets",1],
+  [157,"LeBron James","Los Angeles Lakers",0],[158,"Kyrie Irving","Dallas Mavericks",0],
+  [159,"Austin Reaves","Los Angeles Lakers",0],[160,"Steven Adams","Houston Rockets",0],
+  [161,"Jaylen Wells","Memphis Grizzlies",0],[162,"Joan Beringer","Minnesota Timberwolves",1],
+  [163,"Brandon Ingram","New Orleans Pelicans",0],[164,"Keyonte George","Utah Jazz",0],
+  [165,"Anthony Edwards","Minnesota Timberwolves",0],[166,"Desmond Bane","Memphis Grizzlies",0],
+  [167,"Karl-Anthony Towns","New York Knicks",0],[168,"Shaedon Sharpe","Portland Trail Blazers",0],
+  [169,"Johnny Furphy","Indiana Pacers",0],[170,"Yves Missi","New Orleans Pelicans",0],
+  [171,"Ace Bailey","Utah Jazz",1],[172,"Hugo González","Boston Celtics",1],
+  [173,"Zach Edey","Memphis Grizzlies",0],[174,"Kevin Durant","Houston Rockets",0],
+  [175,"Tristan da Silva","Orlando Magic",0],[176,"Jarrett Allen","Cleveland Cavaliers",0],
+  [177,"Amen Thompson","Houston Rockets",0],[178,"Herbert Jones","New Orleans Pelicans",0],
+  [179,"Scottie Barnes","Toronto Raptors",0],[180,"Jimmy Butler III","Golden State Warriors",0],
+  [181,"Kel'el Ware","Miami Heat",0],[182,"Noah Penda","Orlando Magic",1],
+  [183,"T.J. McConnell","Indiana Pacers",0],[184,"Devin Booker","Phoenix Suns",0],
+  [185,"Scoot Henderson","Portland Trail Blazers",0],[186,"Dylan Harper","San Antonio Spurs",1],
+  [187,"Nolan Traore","Brooklyn Nets",1],[188,"Rasheer Fleming","Phoenix Suns",1],
+  [189,"Jalen Duren","Detroit Pistons",0],[190,"Giannis Antetokounmpo","Milwaukee Bucks",0],
+  [191,"Donovan Clingan","Portland Trail Blazers",0],[192,"Reed Sheppard","Houston Rockets",0],
+  [193,"Luguentz Dort","Oklahoma City Thunder",0],[194,"Bub Carrington","Washington Wizards",0],
+  [195,"Dalton Knecht","Los Angeles Lakers",0],[196,"Miles McBride","New York Knicks",0],
+  [197,"Kon Knueppel","Charlotte Hornets",1],[198,"Lauri Markkanen","Utah Jazz",0],
+  [199,"Chaz Lanier","Detroit Pistons",1],[200,"Ronald Holland II","Detroit Pistons",0]
+].map(([n,name,team,r])=>({n,name,team,r:!!r,series:n<=100?1:2}));
+
+const INSERTS = [
+  {key:"gg",name:"Galaxy Greats",code:"GG",odds:"1:6",blurb:"Hall of Fame legends in cosmic chrome.",
+   cards:[
+    ["GG-1","Allen Iverson","Philadelphia 76ers"],["GG-2","David Robinson","San Antonio Spurs"],
+    ["GG-3","Dirk Nowitzki","Dallas Mavericks"],["GG-4","Dwyane Wade","Miami Heat"],
+    ["GG-5","Hakeem Olajuwon","Houston Rockets"],["GG-6","Karl Malone","Utah Jazz"],
+    ["GG-7","Kevin Garnett","Minnesota Timberwolves"],["GG-8","Shaquille O'Neal","Los Angeles Lakers"],
+    ["GG-9","Vince Carter","Toronto Raptors"],["GG-10","Larry Bird","Boston Celtics"],
+    ["GG-11","Carmelo Anthony","New York Knicks"],["GG-12","Spud Webb","Atlanta Hawks"],
+    ["GG-13","Clyde Drexler","Portland Trail Blazers"],["GG-14","Alonzo Mourning","Miami Heat"],
+    ["GG-15","Grant Hill","Orlando Magic"],["GG-16","Larry Johnson","Charlotte Hornets"],
+    ["GG-17","Dwight Howard","Orlando Magic"],["GG-18","Chris Bosh","Toronto Raptors"],
+    ["GG-19","Robert Horry","Los Angeles Lakers"],["GG-20","Steve Francis","Houston Rockets"],
+    ["GG-21","John Stockton","Utah Jazz"],["GG-22","Kareem Abdul-Jabbar","Los Angeles Lakers"],
+    ["GG-23","Tracy McGrady","Toronto Raptors"],["GG-24","Ray Allen","Miami Heat"],
+    ["GG-25","Manu Ginóbili","San Antonio Spurs"],["GG-26","Vince Carter","Toronto Raptors"],
+    ["GG-27","Paul Pierce","Boston Celtics"],["GG-28","Jason Kidd","Brooklyn Nets"],
+    ["GG-29","Jalen Rose","Indiana Pacers"],["GG-30","Magic Johnson","Los Angeles Lakers"],
+    ["GG-31","Metta World Peace","Indiana Pacers"],["GG-32","Tony Parker","San Antonio Spurs"],
+    ["GG-33","Ben Wallace","Detroit Pistons"],["GG-34","Pau Gasol","Los Angeles Lakers"],
+    ["GG-35","Rasheed Wallace","Portland Trail Blazers"]
+   ]},
+  {key:"et",name:"Extraterrestrial Talent",code:"ET",odds:"1:8",blurb:"Out-of-this-world current stars and the new rookie class.",
+   cards:[
+    ["ET-1","Shai Gilgeous-Alexander","Oklahoma City Thunder"],["ET-2","Anthony Edwards","Minnesota Timberwolves"],
+    ["ET-3","Giannis Antetokounmpo","Milwaukee Bucks"],["ET-4","Nikola Jokić","Denver Nuggets"],
+    ["ET-5","Stephen Curry","Golden State Warriors"],["ET-6","Paolo Banchero","Orlando Magic"],
+    ["ET-7","Victor Wembanyama","San Antonio Spurs"],["ET-8","LeBron James","Los Angeles Lakers"],
+    ["ET-9","Kevin Durant","Houston Rockets"],["ET-10","Cade Cunningham","Detroit Pistons"],
+    ["ET-11","Cooper Flagg","Dallas Mavericks",1],["ET-12","Dylan Harper","San Antonio Spurs",1],
+    ["ET-13","Ace Bailey","Utah Jazz",1],["ET-14","Kon Knueppel","Charlotte Hornets",1],
+    ["ET-15","VJ Edgecombe","Philadelphia 76ers",1],["ET-16","Tre Johnson III","Washington Wizards",1],
+    ["ET-17","Jeremiah Fears","New Orleans Pelicans",1],["ET-18","Egor Dëmin","Brooklyn Nets",1],
+    ["ET-19","Collin Murray-Boyles","Toronto Raptors",1],["ET-20","Asa Newell","Atlanta Hawks",1],
+    ["ET-21","Yang Hansen","Portland Trail Blazers",1],["ET-22","Liam McNeeley","Charlotte Hornets",1],
+    ["ET-23","Khaman Maluach","Phoenix Suns",1],["ET-24","Jase Richardson","Orlando Magic",1],
+    ["ET-25","Nique Clifford","Sacramento Kings",1]
+   ]},
+  {key:"prp",name:"Propulsion",code:"PRP",odds:"1:8",blurb:"Speed kings — the league's most explosive guards and rookies.",
+   cards:[
+    ["PRP-1","Shai Gilgeous-Alexander","Oklahoma City Thunder"],["PRP-2","Donovan Mitchell","Cleveland Cavaliers"],
+    ["PRP-3","Stephen Curry","Golden State Warriors"],["PRP-4","Jalen Brunson","New York Knicks"],
+    ["PRP-5","Cade Cunningham","Detroit Pistons"],["PRP-6","Jalen Williams","Oklahoma City Thunder"],
+    ["PRP-7","De'Aaron Fox","San Antonio Spurs"],["PRP-8","Ja Morant","Memphis Grizzlies"],
+    ["PRP-9","Tyrese Maxey","Philadelphia 76ers"],["PRP-10","Tyrese Haliburton","Indiana Pacers"],
+    ["PRP-11","Kyrie Irving","Dallas Mavericks"],["PRP-12","Desmond Bane","Memphis Grizzlies"],
+    ["PRP-13","LaMelo Ball","Charlotte Hornets"],["PRP-14","Devin Booker","Phoenix Suns"],
+    ["PRP-15","Anthony Edwards","Minnesota Timberwolves"],["PRP-16","Cooper Flagg","Dallas Mavericks",1],
+    ["PRP-17","Dylan Harper","San Antonio Spurs",1],["PRP-18","VJ Edgecombe","Philadelphia 76ers",1],
+    ["PRP-19","Kon Knueppel","Charlotte Hornets",1],["PRP-20","Ace Bailey","Utah Jazz",1],
+    ["PRP-21","Tre Johnson III","Washington Wizards",1],["PRP-22","Jeremiah Fears","New Orleans Pelicans",1],
+    ["PRP-23","Egor Dëmin","Brooklyn Nets",1],["PRP-24","Walter Clayton Jr.","Utah Jazz",1],
+    ["PRP-25","Kasparas Jakučionis","Miami Heat",1]
+   ]},
+  {key:"sw",name:"Space Walk",code:"SW",odds:"1:13",blurb:"Highflyers above the rim.",
+   cards:[
+    ["SW-1","LeBron James","Los Angeles Lakers"],["SW-2","Giannis Antetokounmpo","Milwaukee Bucks"],
+    ["SW-3","Ja Morant","Memphis Grizzlies"],["SW-4","Jayson Tatum","Boston Celtics"],
+    ["SW-5","Anthony Edwards","Minnesota Timberwolves"],["SW-6","Cooper Flagg","Dallas Mavericks",1],
+    ["SW-7","Dylan Harper","San Antonio Spurs",1],["SW-8","Collin Murray-Boyles","Toronto Raptors",1],
+    ["SW-9","Carter Bryant","San Antonio Spurs",1],["SW-10","Walter Clayton Jr.","Utah Jazz",1],
+    ["SW-11","Drake Powell","Brooklyn Nets",1],["SW-12","Rasheer Fleming","Phoenix Suns",1],
+    ["SW-13","Cedric Coward","Memphis Grizzlies",1],["SW-14","VJ Edgecombe","Philadelphia 76ers",1],
+    ["SW-15","Noa Essengue","Chicago Bulls",1]
+   ]},
+  {key:"sf",name:"StarFractor",code:"SF",odds:"1:609",blurb:"The flagship chase — superstars, rookies, and legends rendered in starlight.",
+   cards:[
+    ["SF-1","Shai Gilgeous-Alexander","Oklahoma City Thunder"],["SF-2","Nikola Jokić","Denver Nuggets"],
+    ["SF-3","Giannis Antetokounmpo","Milwaukee Bucks"],["SF-4","Luka Dončić","Los Angeles Lakers"],
+    ["SF-5","Stephen Curry","Golden State Warriors"],["SF-6","Anthony Edwards","Minnesota Timberwolves"],
+    ["SF-7","Tyrese Haliburton","Indiana Pacers"],["SF-8","Donovan Mitchell","Cleveland Cavaliers"],
+    ["SF-9","Victor Wembanyama","San Antonio Spurs"],["SF-10","Jayson Tatum","Boston Celtics"],
+    ["SF-11","Jalen Brunson","New York Knicks"],["SF-12","Anthony Davis","Dallas Mavericks"],
+    ["SF-13","LeBron James","Los Angeles Lakers"],["SF-14","Kawhi Leonard","Los Angeles Clippers"],
+    ["SF-15","Kevin Durant","Houston Rockets"],["SF-16","Cade Cunningham","Detroit Pistons"],
+    ["SF-17","Devin Booker","Phoenix Suns"],["SF-18","Jalen Williams","Oklahoma City Thunder"],
+    ["SF-19","Paolo Banchero","Orlando Magic"],["SF-20","Pascal Siakam","Indiana Pacers"],
+    ["SF-21","Jimmy Butler III","Golden State Warriors"],["SF-22","LaMelo Ball","Charlotte Hornets"],
+    ["SF-23","Bam Adebayo","Miami Heat"],["SF-24","Ja Morant","Memphis Grizzlies"],
+    ["SF-25","Evan Mobley","Cleveland Cavaliers"],["SF-26","Jaylen Brown","Boston Celtics"],
+    ["SF-27","Trae Young","Atlanta Hawks"],["SF-28","Tyrese Maxey","Philadelphia 76ers"],
+    ["SF-29","James Harden","Los Angeles Clippers"],["SF-30","De'Aaron Fox","San Antonio Spurs"],
+    ["SF-31","Cooper Flagg","Dallas Mavericks",1],["SF-32","Dylan Harper","San Antonio Spurs",1],
+    ["SF-33","VJ Edgecombe","Philadelphia 76ers",1],["SF-34","Kon Knueppel","Charlotte Hornets",1],
+    ["SF-35","Ace Bailey","Utah Jazz",1],["SF-36","Tre Johnson III","Washington Wizards",1],
+    ["SF-37","Jeremiah Fears","New Orleans Pelicans",1],["SF-38","Egor Dëmin","Brooklyn Nets",1],
+    ["SF-39","Collin Murray-Boyles","Toronto Raptors",1],["SF-40","Khaman Maluach","Phoenix Suns",1],
+    ["SF-41","Carter Bryant","San Antonio Spurs",1],["SF-42","Walter Clayton Jr.","Utah Jazz",1],
+    ["SF-43","Kasparas Jakučionis","Miami Heat",1],["SF-44","Asa Newell","Atlanta Hawks",1],
+    ["SF-45","Jase Richardson","Orlando Magic",1],["SF-46","Kevin Garnett","Minnesota Timberwolves"],
+    ["SF-47","Allen Iverson","Philadelphia 76ers"],["SF-48","Larry Bird","Boston Celtics"],
+    ["SF-49","Shaquille O'Neal","Los Angeles Lakers"],["SF-50","Dirk Nowitzki","Dallas Mavericks"]
+   ]},
+  {key:"ree",name:"Re-Entry",code:"REE",odds:"1:871",blurb:"Stars and rookies streaking back into the league.",
+   cards:[
+    ["REE-1","LeBron James","Los Angeles Lakers"],["REE-2","Kevin Durant","Houston Rockets"],
+    ["REE-3","Victor Wembanyama","San Antonio Spurs"],["REE-4","Anthony Edwards","Minnesota Timberwolves"],
+    ["REE-5","Shai Gilgeous-Alexander","Oklahoma City Thunder"],["REE-6","Luka Dončić","Los Angeles Lakers"],
+    ["REE-7","Giannis Antetokounmpo","Milwaukee Bucks"],["REE-8","Stephen Curry","Golden State Warriors"],
+    ["REE-9","Tyrese Haliburton","Indiana Pacers"],["REE-10","Jayson Tatum","Boston Celtics"],
+    ["REE-11","Nikola Jokić","Denver Nuggets"],["REE-12","Anthony Davis","Dallas Mavericks"],
+    ["REE-13","Karl-Anthony Towns","New York Knicks"],["REE-14","Evan Mobley","Cleveland Cavaliers"],
+    ["REE-15","Paolo Banchero","Orlando Magic"],["REE-16","Chet Holmgren","Oklahoma City Thunder"],
+    ["REE-17","Pascal Siakam","Indiana Pacers"],["REE-18","Ja Morant","Memphis Grizzlies"],
+    ["REE-19","Devin Booker","Phoenix Suns"],["REE-20","Cade Cunningham","Detroit Pistons"],
+    ["REE-21","Cooper Flagg","Dallas Mavericks",1],["REE-22","Dylan Harper","San Antonio Spurs",1],
+    ["REE-23","VJ Edgecombe","Philadelphia 76ers",1],["REE-24","Kon Knueppel","Charlotte Hornets",1],
+    ["REE-25","Ace Bailey","Utah Jazz",1],["REE-26","Tre Johnson III","Washington Wizards",1],
+    ["REE-27","Jeremiah Fears","New Orleans Pelicans",1],["REE-28","Egor Dëmin","Brooklyn Nets",1],
+    ["REE-29","Collin Murray-Boyles","Toronto Raptors",1],["REE-30","Khaman Maluach","Phoenix Suns",1],
+    ["REE-31","Noa Essengue","Chicago Bulls",1],["REE-32","Derik Queen","New Orleans Pelicans",1],
+    ["REE-33","Carter Bryant","San Antonio Spurs",1],["REE-34","Yang Hansen","Portland Trail Blazers",1],
+    ["REE-35","Joan Beringer","Minnesota Timberwolves",1],["REE-36","Walter Clayton Jr.","Utah Jazz",1],
+    ["REE-37","Will Riley","Washington Wizards",1],["REE-38","Asa Newell","Atlanta Hawks",1],
+    ["REE-39","Jase Richardson","Orlando Magic",1],["REE-40","Liam McNeeley","Charlotte Hornets",1]
+   ]},
+  {key:"ge",name:"Geocentric",code:"GE",odds:"1:1109",blurb:"The center of the basketball universe.",
+   cards:[
+    ["GE-1","Stephen Curry","Golden State Warriors"],["GE-2","LeBron James","Los Angeles Lakers"],
+    ["GE-3","Shai Gilgeous-Alexander","Oklahoma City Thunder"],["GE-4","Tyrese Haliburton","Indiana Pacers"],
+    ["GE-5","Anthony Edwards","Minnesota Timberwolves"],["GE-6","Jalen Brunson","New York Knicks"],
+    ["GE-7","Donovan Mitchell","Cleveland Cavaliers"],["GE-8","Kevin Durant","Houston Rockets"],
+    ["GE-9","Giannis Antetokounmpo","Milwaukee Bucks"],["GE-10","Nikola Jokić","Denver Nuggets"],
+    ["GE-11","Victor Wembanyama","San Antonio Spurs"],["GE-12","Cade Cunningham","Detroit Pistons"],
+    ["GE-13","Anthony Davis","Dallas Mavericks"],["GE-14","Paolo Banchero","Orlando Magic"],
+    ["GE-15","Devin Booker","Phoenix Suns"],["GE-16","Jayson Tatum","Boston Celtics"],
+    ["GE-17","Kawhi Leonard","Los Angeles Clippers"],["GE-18","Ja Morant","Memphis Grizzlies"],
+    ["GE-19","Tyrese Maxey","Philadelphia 76ers"],["GE-20","LaMelo Ball","Charlotte Hornets"],
+    ["GE-21","Cooper Flagg","Dallas Mavericks",1],["GE-22","Dylan Harper","San Antonio Spurs",1],
+    ["GE-23","Kon Knueppel","Charlotte Hornets",1],["GE-24","Ace Bailey","Utah Jazz",1],
+    ["GE-25","Egor Dëmin","Brooklyn Nets",1],["GE-26","Collin Murray-Boyles","Toronto Raptors",1],
+    ["GE-27","Khaman Maluach","Phoenix Suns",1],["GE-28","Noa Essengue","Chicago Bulls",1],
+    ["GE-29","Derik Queen","New Orleans Pelicans",1],["GE-30","Asa Newell","Atlanta Hawks",1]
+   ]},
+  {key:"fl",name:"First Light",code:"FL",odds:"1:1109",blurb:"A 30-card rookie-exclusive showcase.",
+   cards:[
+    ["FL-1","Cooper Flagg","Dallas Mavericks",1],["FL-2","Dylan Harper","San Antonio Spurs",1],
+    ["FL-3","VJ Edgecombe","Philadelphia 76ers",1],["FL-4","Kon Knueppel","Charlotte Hornets",1],
+    ["FL-5","Ace Bailey","Utah Jazz",1],["FL-6","Tre Johnson III","Washington Wizards",1],
+    ["FL-7","Jeremiah Fears","New Orleans Pelicans",1],["FL-8","Egor Dëmin","Brooklyn Nets",1],
+    ["FL-9","Collin Murray-Boyles","Toronto Raptors",1],["FL-10","Khaman Maluach","Phoenix Suns",1],
+    ["FL-11","Cedric Coward","Memphis Grizzlies",1],["FL-12","Noa Essengue","Chicago Bulls",1],
+    ["FL-13","Derik Queen","New Orleans Pelicans",1],["FL-14","Carter Bryant","San Antonio Spurs",1],
+    ["FL-15","Thomas Sorber","Oklahoma City Thunder",1],["FL-16","Yang Hansen","Portland Trail Blazers",1],
+    ["FL-17","Joan Beringer","Minnesota Timberwolves",1],["FL-18","Walter Clayton Jr.","Utah Jazz",1],
+    ["FL-19","Nolan Traore","Brooklyn Nets",1],["FL-20","Kasparas Jakučionis","Miami Heat",1],
+    ["FL-21","Will Riley","Washington Wizards",1],["FL-22","Drake Powell","Brooklyn Nets",1],
+    ["FL-23","Asa Newell","Atlanta Hawks",1],["FL-24","Nique Clifford","Sacramento Kings",1],
+    ["FL-25","Jase Richardson","Orlando Magic",1],["FL-26","Ben Saraf","Brooklyn Nets",1],
+    ["FL-27","Danny Wolf","Brooklyn Nets",1],["FL-28","Hugo González","Boston Celtics",1],
+    ["FL-29","Liam McNeeley","Charlotte Hornets",1],["FL-30","Yanic Konan-Niederhäuser","Los Angeles Clippers",1]
+   ]},
+  {key:"hn",name:"HyperNova",code:"HN",odds:"1:201",blurb:"Explosive performances frozen in supernova light.",
+   cards:[
+    ["HN-1","Shai Gilgeous-Alexander","Oklahoma City Thunder"],["HN-2","Nikola Jokić","Denver Nuggets"],
+    ["HN-3","Giannis Antetokounmpo","Milwaukee Bucks"],["HN-4","Stephen Curry","Golden State Warriors"],
+    ["HN-5","Anthony Edwards","Minnesota Timberwolves"],["HN-6","Pascal Siakam","Indiana Pacers"],
+    ["HN-7","Jalen Brunson","New York Knicks"],["HN-8","Luka Dončić","Los Angeles Lakers"],
+    ["HN-9","Jayson Tatum","Boston Celtics"],["HN-10","Victor Wembanyama","San Antonio Spurs"],
+    ["HN-11","Kyrie Irving","Dallas Mavericks"],["HN-12","Kevin Durant","Houston Rockets"],
+    ["HN-13","Cade Cunningham","Detroit Pistons"],["HN-14","Paolo Banchero","Orlando Magic"],
+    ["HN-15","Donovan Mitchell","Cleveland Cavaliers"],["HN-16","Cooper Flagg","Dallas Mavericks",1],
+    ["HN-17","Dylan Harper","San Antonio Spurs",1],["HN-18","VJ Edgecombe","Philadelphia 76ers",1],
+    ["HN-19","Kon Knueppel","Charlotte Hornets",1],["HN-20","Ace Bailey","Utah Jazz",1]
+   ]},
+  {key:"cd",name:"Cosmic Dust",code:"CD",odds:"1:793",blurb:"Stars, legends, and rookies suspended in stardust.",
+   cards:[
+    ["CD-1","LeBron James","Los Angeles Lakers"],["CD-2","Tyrese Haliburton","Indiana Pacers"],
+    ["CD-3","Anthony Davis","Dallas Mavericks"],["CD-4","Shai Gilgeous-Alexander","Oklahoma City Thunder"],
+    ["CD-5","Giannis Antetokounmpo","Milwaukee Bucks"],["CD-6","Stephen Curry","Golden State Warriors"],
+    ["CD-7","Victor Wembanyama","San Antonio Spurs"],["CD-8","Cade Cunningham","Detroit Pistons"],
+    ["CD-9","Anthony Edwards","Minnesota Timberwolves"],["CD-10","Jalen Brunson","New York Knicks"],
+    ["CD-11","Shaquille O'Neal","Los Angeles Lakers"],["CD-12","Kevin Garnett","Minnesota Timberwolves"],
+    ["CD-13","Dirk Nowitzki","Dallas Mavericks"],["CD-14","Allen Iverson","Philadelphia 76ers"],
+    ["CD-15","Bill Russell","Boston Celtics"],["CD-16","Cooper Flagg","Dallas Mavericks",1],
+    ["CD-17","Dylan Harper","San Antonio Spurs",1],["CD-18","VJ Edgecombe","Philadelphia 76ers",1],
+    ["CD-19","Kon Knueppel","Charlotte Hornets",1],["CD-20","Ace Bailey","Utah Jazz",1]
+   ]},
+  {key:"pp",name:"Planetary Pursuit",code:"PP",odds:"1:80 → 1:29,423",blurb:"Ten subjects across ten planetary tiers — Sun is most common, Pluto is the rarest.",
+   isPursuit:true,
+   tiers:[
+    ["Sun","PPS","1:80"],["Mercury","PPM","1:328"],["Venus","PPV","1:640"],
+    ["Earth","PPE","1:1281"],["Mars","PPMA","1:2400"],["Jupiter","PPJ","1:4800"],
+    ["Saturn","PPSA","1:7984"],["Uranus","PPU","1:16049"],["Neptune","PPN","1:23027"],
+    ["Pluto","PPP","1:29423"]
+   ],
+   subjects:[
+    ["Shai Gilgeous-Alexander","Oklahoma City Thunder",0],
+    ["LeBron James","Los Angeles Lakers",0],
+    ["Stephen Curry","Golden State Warriors",0],
+    ["Giannis Antetokounmpo","Milwaukee Bucks",0],
+    ["Anthony Edwards","Minnesota Timberwolves",0],
+    ["Victor Wembanyama","San Antonio Spurs",0],
+    ["Luka Dončić","Los Angeles Lakers",0],
+    ["Cooper Flagg","Dallas Mavericks",1],
+    ["Dylan Harper","San Antonio Spurs",1],
+    ["Kon Knueppel","Charlotte Hornets",1]
+   ]
+  }
+];
+
+const AUTOS = [
+  {key:"cca",name:"Cosmic Chrome Autograph Variation",code:"CCA",
+   ladder:"Refractor 1:383 → SuperFractor 1:32,425",
+   cards:[
+    ["CCA-AB","Ace Bailey","Utah Jazz",1],["CCA-AN","Asa Newell","Atlanta Hawks",1],
+    ["CCA-AT","Adou Thiero","Los Angeles Lakers",1],["CCA-BS","Ben Saraf","Brooklyn Nets",1],
+    ["CCA-CC","Cedric Coward","Memphis Grizzlies",1],["CCA-CF","Cooper Flagg","Dallas Mavericks",1],
+    ["CCA-CH","Chet Holmgren","Oklahoma City Thunder"],["CCA-CM","Collin Murray-Boyles","Toronto Raptors",1],
+    ["CCA-DH","Dylan Harper","San Antonio Spurs",1],["CCA-DP","Drake Powell","Brooklyn Nets",1],
+    ["CCA-DQ","Derik Queen","New Orleans Pelicans",1],["CCA-DW","Danny Wolf","Brooklyn Nets",1],
+    ["CCA-ED","Egor Dëmin","Brooklyn Nets",1],["CCA-JB","Jalen Brunson","New York Knicks"],
+    ["CCA-JBE","Joan Beringer","Minnesota Timberwolves",1],["CCA-JG","Jalen Green","Houston Rockets"],
+    ["CCA-JH","James Harden","Los Angeles Clippers"],["CCA-JJ","Jaime Jaquez Jr.","Miami Heat"],
+    ["CCA-JM","Jamal Murray","Denver Nuggets"],["CCA-JR","Jase Richardson","Orlando Magic",1],
+    ["CCA-JS","Jeremy Sochan","San Antonio Spurs"],["CCA-JT","Jayson Tatum","Boston Celtics"],
+    ["CCA-KAT","Karl-Anthony Towns","New York Knicks"],["CCA-KD","Kevin Durant","Houston Rockets"],
+    ["CCA-KJ","Kasparas Jakučionis","Miami Heat",1],["CCA-KK","Kon Knueppel","Charlotte Hornets",1],
+    ["CCA-KM","Khaman Maluach","Phoenix Suns",1],["CCA-LJ","LeBron James","Los Angeles Lakers"],
+    ["CCA-LM","Liam McNeeley","Charlotte Hornets",1],["CCA-MR","Maxime Raynaud","Sacramento Kings",1],
+    ["CCA-MS","Max Strus","Cleveland Cavaliers"],["CCA-NC","Nique Clifford","Sacramento Kings",1],
+    ["CCA-NE","Noa Essengue","Chicago Bulls",1],["CCA-NP","Noah Penda","Orlando Magic",1],
+    ["CCA-NT","Nolan Traore","Brooklyn Nets",1],["CCA-PB","Paolo Banchero","Orlando Magic"],
+    ["CCA-RF","Rasheer Fleming","Phoenix Suns",1],["CCA-SC","Stephen Curry","Golden State Warriors"],
+    ["CCA-TH","Tyrese Haliburton","Indiana Pacers"],["CCA-TP","Tyrese Proctor","Cleveland Cavaliers",1],
+    ["CCA-TS","Terrence Shannon Jr.","Minnesota Timberwolves"],["CCA-TSO","Thomas Sorber","Oklahoma City Thunder",1],
+    ["CCA-VW","Victor Wembanyama","San Antonio Spurs"],["CCA-WC","Walter Clayton Jr.","Utah Jazz",1],
+    ["CCA-WR","Will Riley","Washington Wizards",1],["CCA-YH","Yang Hansen","Portland Trail Blazers",1],
+    ["CCA-YK","Yanic Konan-Niederhäuser","Los Angeles Clippers",1],["CCA-YM","Yves Missi","New Orleans Pelicans"]
+   ]},
+  {key:"ss",name:"Singularity Signatures",code:"SS",
+   ladder:"Refractor 1:331 → SuperFractor 1:34,540",
+   cards:[
+    ["SS-AM","Alijah Martin","Toronto Raptors",1],["SS-AN","Aaron Nesmith","Indiana Pacers"],
+    ["SS-AT","Adou Thiero","Los Angeles Lakers",1],["SS-ATO","Alex Toohey","Golden State Warriors",1],
+    ["SS-AW","Amari Williams","Boston Celtics",1],["SS-BB","Brooks Barnhizer","Oklahoma City Thunder",1],
+    ["SS-CD","Clyde Drexler","Portland Trail Blazers"],["SS-CJ","Cameron Johnson","Brooklyn Nets"],
+    ["SS-CL","Chaz Lanier","Detroit Pistons",1],["SS-CM","Collin Murray-Boyles","Toronto Raptors",1],
+    ["SS-CW","Cody Williams","Utah Jazz"],["SS-DDA","Dyson Daniels","Atlanta Hawks"],
+    ["SS-DR","Dennis Rodman","Chicago Bulls"],["SS-DRO","David Robinson","San Antonio Spurs"],
+    ["SS-ED","Egor Dëmin","Brooklyn Nets",1],["SS-GDI","Gradey Dick","Toronto Raptors"],
+    ["SS-HJ","Herbert Jones","New Orleans Pelicans"],["SS-HO","Hakeem Olajuwon","Houston Rockets"],
+    ["SS-JAL","Jarrett Allen","Cleveland Cavaliers"],["SS-JGI","Josh Giddey","Chicago Bulls"],
+    ["SS-JJ","Jaren Jackson Jr.","Memphis Grizzlies"],["SS-JK","Jason Kidd","Dallas Mavericks"],
+    ["SS-JS","Jamal Shead","Toronto Raptors"],["SS-JSM","Javon Small","Memphis Grizzlies",1],
+    ["SS-JT","Jaylon Tyson","Cleveland Cavaliers"],["SS-JTO","John Tonje","Utah Jazz",1],
+    ["SS-JW","Jamir Watkins","Washington Wizards",1],["SS-KF","Kyle Filipowski","Utah Jazz"],
+    ["SS-KJ","Kam Jones","Indiana Pacers",1],["SS-KK","Kon Knueppel","Charlotte Hornets",1],
+    ["SS-KMA","Karl Malone","Utah Jazz"],["SS-KP","Kristaps Porziņģis","Boston Celtics"],
+    ["SS-LB","Larry Bird","Boston Celtics"],["SS-LJ","Larry Johnson","New York Knicks"],
+    ["SS-MJ","Magic Johnson","Los Angeles Lakers"],["SS-NC","Nique Clifford","Sacramento Kings",1],
+    ["SS-NP","Noah Penda","Orlando Magic",1],["SS-NTO","Nikola Topić","Oklahoma City Thunder"],
+    ["SS-RF","Rasheer Fleming","Phoenix Suns",1],["SS-RH","Ronald Holland II","Detroit Pistons"],
+    ["SS-RHO","Robert Horry","Los Angeles Lakers"],["SS-RK","Ryan Kalkbrenner","Charlotte Hornets",1],
+    ["SS-TS","Tidjane Salaün","Charlotte Hornets"],["SS-WR","Will Riley","Washington Wizards",1],
+    ["SS-YK","Yanic Konan-Niederhäuser","Los Angeles Clippers",1],["SS-ZE","Zach Edey","Memphis Grizzlies"]
+   ]},
+  {key:"aa",name:"Alien Autographs",code:"AA",
+   ladder:"Refractor 1:1235 → SuperFractor 1:51,252",
+   cards:[
+    ["AA-AH","Anfernee Hardaway","Orlando Magic"],["AA-AHO","Aaron Holiday","Houston Rockets"],
+    ["AA-AI","Allen Iverson","Philadelphia 76ers"],["AA-AN","Asa Newell","Atlanta Hawks",1],
+    ["AA-BC","Bilal Coulibaly","Washington Wizards"],["AA-BJ","Bronny James Jr.","Los Angeles Lakers"],
+    ["AA-CM","C.J. McCollum","New Orleans Pelicans"],["AA-CMU","Collin Murray-Boyles","Toronto Raptors",1],
+    ["AA-DG","Daniel Gafford","Dallas Mavericks"],["AA-DW","Dominique Wilkins","Atlanta Hawks"],
+    ["AA-DWO","Danny Wolf","Brooklyn Nets",1],["AA-ED","Egor Dëmin","Brooklyn Nets",1],
+    ["AA-FWA","Franz Wagner","Orlando Magic"],["AA-GG","George Gervin","San Antonio Spurs"],
+    ["AA-JR","Jalen Rose","Indiana Pacers"],["AA-JS","Jerry Stackhouse","Detroit Pistons"],
+    ["AA-JW","Jason Williams","Sacramento Kings"],["AA-JWE","Jaylen Wells","Memphis Grizzlies"],
+    ["AA-KG","Kyshawn George","Washington Wizards"],["AA-MB","Mikal Bridges","New York Knicks"],
+    ["AA-NC","Nique Clifford","Sacramento Kings",1],["AA-PP","Paul Pierce","Boston Celtics"],
+    ["AA-PPR","Payton Pritchard","Boston Celtics"],["AA-PS","Peja Stojaković","Sacramento Kings"],
+    ["AA-RD","Ryan Dunn","Phoenix Suns"],["AA-RF","Rasheer Fleming","Phoenix Suns",1],
+    ["AA-TJE","Ty Jerome","Cleveland Cavaliers"],["AA-TK","Tyler Kolek","New York Knicks"],
+    ["AA-TP","Tyrese Proctor","Cleveland Cavaliers",1],["AA-VW","Victor Wembanyama","San Antonio Spurs"],
+    ["AA-WC","Walter Clayton Jr.","Utah Jazz",1],["AA-YK","Yanic Konan-Niederhäuser","Los Angeles Clippers",1]
+   ]},
+  {key:"ess",name:"Electro-Static Signatures",code:"ESS",
+   ladder:"Refractor 1:805 → SuperFractor 1:52,960",
+   cards:[
+    ["ESS-AB","Ace Bailey","Utah Jazz",1],["ESS-AG","Aaron Gordon","Denver Nuggets"],
+    ["ESS-AS","Alperen Şengün","Houston Rockets"],["ESS-AT","Alex Toohey","Golden State Warriors",1],
+    ["ESS-BB","Brooks Barnhizer","Oklahoma City Thunder",1],["ESS-CA","Carmelo Anthony","Denver Nuggets"],
+    ["ESS-CF","Cooper Flagg","Dallas Mavericks",1],["ESS-CH","Chet Holmgren","Oklahoma City Thunder"],
+    ["ESS-CM","Collin Murray-Boyles","Toronto Raptors",1],["ESS-DD","Donte DiVincenzo","Minnesota Timberwolves"],
+    ["ESS-DG","Daniel Gafford","Dallas Mavericks"],["ESS-DH","Dylan Harper","San Antonio Spurs",1],
+    ["ESS-DN","Dirk Nowitzki","Dallas Mavericks"],["ESS-DW","Derrick White","Boston Celtics"],
+    ["ESS-GSA","Gui Santos","Golden State Warriors"],["ESS-JH","Jett Howard","Orlando Magic"],
+    ["ESS-KG","Kevin Garnett","Boston Celtics"],["ESS-KK","Kon Knueppel","Charlotte Hornets",1],
+    ["ESS-KL","Kevin Love","Miami Heat"],["ESS-KS","Kobe Sanders","Los Angeles Clippers",1],
+    ["ESS-KW","Kel'el Ware","Miami Heat"],["ESS-LWI","Lindy Waters III","Detroit Pistons"],
+    ["ESS-MP","Micah Peavy","New Orleans Pelicans",1],["ESS-NB","Nicolas Batum","Los Angeles Clippers"],
+    ["ESS-NR","Naz Reid","Minnesota Timberwolves"],["ESS-SO","Shaquille O'Neal","Los Angeles Lakers"],
+    ["ESS-TD","Tristan da Silva","Orlando Magic"],["ESS-TM","Tracy McGrady","Toronto Raptors"],
+    ["ESS-YM","Yves Missi","New Orleans Pelicans"],["ESS-ZL","Zach LaVine","Sacramento Kings"]
+   ]},
+  {key:"ff",name:"First Flight Signatures",code:"FF",
+   ladder:"Refractor 1:678 → SuperFractor 1:54,787",
+   cards:[
+    ["FF-AB","Ace Bailey","Utah Jazz",1],["FF-AH","Al Horford","Boston Celtics"],
+    ["FF-AM","Ajay Mitchell","Oklahoma City Thunder"],["FF-CF","Cooper Flagg","Dallas Mavericks",1],
+    ["FF-CL","Chaz Lanier","Detroit Pistons",1],["FF-CM","Collin Murray-Boyles","Toronto Raptors",1],
+    ["FF-DH","Dylan Harper","San Antonio Spurs",1],["FF-DM","Donovan Mitchell","Cleveland Cavaliers"],
+    ["FF-ED","Egor Dëmin","Brooklyn Nets",1],["FF-IC","Isaiah Collier","Utah Jazz"],
+    ["FF-JB","Joan Beringer","Minnesota Timberwolves",1],["FF-JT","Jayson Tatum","Boston Celtics"],
+    ["FF-JW","Jaylen Wells","Memphis Grizzlies"],["FF-KD","Kevin Durant","Houston Rockets"],
+    ["FF-KG","Kyshawn George","Washington Wizards"],["FF-KJ","Kam Jones","Indiana Pacers",1],
+    ["FF-KK","Kon Knueppel","Charlotte Hornets",1],["FF-LO","Lachlan Olbrich","Chicago Bulls",1],
+    ["FF-PB","Paolo Banchero","Orlando Magic"],["FF-RH","Ronald Holland II","Detroit Pistons"],
+    ["FF-SC","Stephen Curry","Golden State Warriors"],["FF-SJ","Sion James","Charlotte Hornets",1],
+    ["FF-TS","Tristan da Silva","Orlando Magic"],["FF-TSO","Thomas Sorber","Oklahoma City Thunder",1],
+    ["FF-VW","Victor Wembanyama","San Antonio Spurs"],["FF-WR","Will Richard","Golden State Warriors",1],
+    ["FF-WRI","Will Riley","Washington Wizards",1],["FF-YH","Yang Hansen","Portland Trail Blazers",1],
+    ["FF-ZE","Zach Edey","Memphis Grizzlies"]
+   ]},
+  {key:"ccav",name:"Cosmic Chrome Autograph Variation II",code:"CCAV",
+   ladder:"Refractor 1:31,776 → SuperFractor 1:794,400",
+   cards:[
+    ["CCAV-NJ","Nikola Jokić","Denver Nuggets"],
+    ["CCAV-SGA","Shai Gilgeous-Alexander","Oklahoma City Thunder"]
+   ]}
+];
+
+const ODDS = [
+  ["Base","Base","3:1"],["Base Refractor","Base","1:10"],["Base Nucleus Refractor","Base","1:20"],
+  ["Base Aqua Equinox Refractor","Base","1:42"],["Base Purple Nebula Refractor","Base","1:56"],
+  ["Base Blue Moon Refractor","Base","1:85"],["Base Green Space Dust Refractor","Base","1:111"],
+  ["Base White Hole Refractor","Base","1:126"],["Base Gold Interstellar Refractor","Base","1:167"],
+  ["Base Orange Galactic Refractor","Base","1:333"],["Base FDI 1 Refractor","Base","1:662"],
+  ["Base Lunar Refractor","Base","1:764"],["Base Black Eclipse Refractor","Base","1:832"],
+  ["Base Red Flare Refractor","Base","1:1664"],["Base SuperFractor","Base","1:8319"],
+  ["Galaxy Greats","Galaxy Greats","1:6"],["Galaxy Greats Refractor","Galaxy Greats","1:36"],
+  ["Galaxy Greats Aqua Equinox Refractor","Galaxy Greats","1:239"],["Galaxy Greats Purple Nebula Refractor","Galaxy Greats","1:317"],
+  ["Galaxy Greats Blue Moon Refractor","Galaxy Greats","1:480"],["Galaxy Greats Green Space Dust Refractor","Galaxy Greats","1:634"],
+  ["Galaxy Greats Gold Interstellar Refractor","Galaxy Greats","1:951"],["Galaxy Greats Orange Galactic Refractor","Galaxy Greats","1:1901"],
+  ["Galaxy Greats Black Eclipse Refractor","Galaxy Greats","1:4743"],["Galaxy Greats Red Flare Refractor","Galaxy Greats","1:9458"],
+  ["Galaxy Greats SuperFractor","Galaxy Greats","1:46730"],
+  ["Extraterrestrial Talent","Extraterrestrial Talent","1:8"],["Extraterrestrial Talent Refractor","Extraterrestrial Talent","1:50"],
+  ["Extraterrestrial Talent Aqua Equinox Refractor","Extraterrestrial Talent","1:335"],["Extraterrestrial Talent Purple Nebula Refractor","Extraterrestrial Talent","1:444"],
+  ["Extraterrestrial Talent Blue Moon Refractor","Extraterrestrial Talent","1:673"],["Extraterrestrial Talent Green Space Dust Refractor","Extraterrestrial Talent","1:888"],
+  ["Extraterrestrial Talent Gold Interstellar Refractor","Extraterrestrial Talent","1:1331"],["Extraterrestrial Talent Orange Galactic Refractor","Extraterrestrial Talent","1:2662"],
+  ["Extraterrestrial Talent Black Eclipse Refractor","Extraterrestrial Talent","1:6648"],["Extraterrestrial Talent Red Flare Refractor","Extraterrestrial Talent","1:13240"],
+  ["Extraterrestrial Talent SuperFractor","Extraterrestrial Talent","1:66200"],
+  ["Propulsion","Propulsion","1:8"],["Propulsion Refractor","Propulsion","1:50"],
+  ["Propulsion Aqua Equinox Refractor","Propulsion","1:335"],["Propulsion Purple Nebula Refractor","Propulsion","1:444"],
+  ["Propulsion Blue Moon Refractor","Propulsion","1:673"],["Propulsion Green Space Dust Refractor","Propulsion","1:888"],
+  ["Propulsion Gold Interstellar Refractor","Propulsion","1:1331"],["Propulsion Orange Galactic Refractor","Propulsion","1:2662"],
+  ["Propulsion Black Eclipse Refractor","Propulsion","1:6648"],["Propulsion Red Flare Refractor","Propulsion","1:13240"],
+  ["Propulsion SuperFractor","Propulsion","1:66200"],
+  ["Space Walk","Space Walk","1:13"],["Space Walk Refractor","Space Walk","1:83"],
+  ["Space Walk Aqua Equinox Refractor","Space Walk","1:558"],["Space Walk Purple Nebula Refractor","Space Walk","1:740"],
+  ["Space Walk Blue Moon Refractor","Space Walk","1:1120"],["Space Walk Green Space Dust Refractor","Space Walk","1:1478"],
+  ["Space Walk Gold Interstellar Refractor","Space Walk","1:2216"],["Space Walk Orange Galactic Refractor","Space Walk","1:4426"],
+  ["Space Walk Black Eclipse Refractor","Space Walk","1:11034"],["Space Walk Red Flare Refractor","Space Walk","1:22067"],
+  ["Space Walk SuperFractor","Space Walk","1:105920"],
+  ["StarFractor","StarFractor","1:609"],["StarFractor Orange Galactic Refractor","StarFractor","1:1331"],
+  ["StarFractor Black Eclipse Refractor","StarFractor","1:3324"],["StarFractor Red Flare Refractor","StarFractor","1:6648"],
+  ["StarFractor Pink Refractor","StarFractor","1:33100"],
+  ["Re-Entry","Re-Entry","1:871"],["Re-Entry Orange Galactic Refractor","Re-Entry","1:1664"],
+  ["Re-Entry Black Eclipse Refractor","Re-Entry","1:4160"],["Re-Entry Red Flare Refractor","Re-Entry","1:8319"],
+  ["Re-Entry Pink Refractor","Re-Entry","1:40739"],
+  ["Geocentric","Geocentric","1:1109"],["Geocentric Orange Galactic Refractor","Geocentric","1:2216"],
+  ["Geocentric Black Eclipse Refractor","Geocentric","1:5536"],["Geocentric Red Flare Refractor","Geocentric","1:11034"],
+  ["Geocentric Pink Refractor","Geocentric","1:54787"],
+  ["First Light","First Light","1:1109"],["First Light Orange Galactic Refractor","First Light","1:2216"],
+  ["First Light Black Eclipse Refractor","First Light","1:5536"],["First Light Red Flare Refractor","First Light","1:11034"],
+  ["First Light Pink Refractor","First Light","1:54787"],
+  ["HyperNova","HyperNova","1:201"],["Cosmic Dust","Cosmic Dust","1:793"],
+  ["Planetary Pursuit Sun","Planetary Pursuit","1:80"],["Planetary Pursuit Mercury","Planetary Pursuit","1:328"],
+  ["Planetary Pursuit Venus","Planetary Pursuit","1:640"],["Planetary Pursuit Earth","Planetary Pursuit","1:1281"],
+  ["Planetary Pursuit Mars","Planetary Pursuit","1:2400"],["Planetary Pursuit Jupiter","Planetary Pursuit","1:4800"],
+  ["Planetary Pursuit Saturn","Planetary Pursuit","1:7984"],["Planetary Pursuit Uranus","Planetary Pursuit","1:16049"],
+  ["Planetary Pursuit Neptune","Planetary Pursuit","1:23027"],["Planetary Pursuit Pluto","Planetary Pursuit","1:29423"],
+  ["Cosmic Chrome Autograph Variation Refractor","Cosmic Chrome Autograph Variation","1:383"],
+  ["Cosmic Chrome Autograph Variation Gold Interstellar Refractor","Cosmic Chrome Autograph Variation","1:915"],
+  ["Cosmic Chrome Autograph Variation Orange Galactic Refractor","Cosmic Chrome Autograph Variation","1:1360"],
+  ["Cosmic Chrome Autograph Variation Black Eclipse Refractor","Cosmic Chrome Autograph Variation","1:3290"],
+  ["Cosmic Chrome Autograph Variation Red Flare Refractor","Cosmic Chrome Autograph Variation","1:6566"],
+  ["Cosmic Chrome Autograph Variation SuperFractor","Cosmic Chrome Autograph Variation","1:32425"],
+  ["Singularity Signatures Refractor","Singularity Signatures","1:331"],
+  ["Singularity Signatures Gold Interstellar Refractor","Singularity Signatures","1:798"],
+  ["Singularity Signatures Orange Galactic Refractor","Singularity Signatures","1:1356"],
+  ["Singularity Signatures Black Eclipse Refractor","Singularity Signatures","1:3395"],
+  ["Singularity Signatures Red Flare Refractor","Singularity Signatures","1:6849"],
+  ["Singularity Signatures SuperFractor","Singularity Signatures","1:34540"],
+  ["Alien Autographs Refractor","Alien Autographs","1:1235"],
+  ["Alien Autographs Gold Interstellar Refractor","Alien Autographs","1:1143"],
+  ["Alien Autographs Orange Galactic Refractor","Alien Autographs","1:2113"],
+  ["Alien Autographs Black Eclipse Refractor","Alien Autographs","1:4981"],
+  ["Alien Autographs Red Flare Refractor","Alien Autographs","1:9993"],
+  ["Alien Autographs SuperFractor","Alien Autographs","1:51252"],
+  ["Electro-Static Signatures Refractor","Electro-Static Signatures","1:805"],
+  ["Electro-Static Signatures Gold Interstellar Refractor","Electro-Static Signatures","1:1685"],
+  ["Electro-Static Signatures Orange Galactic Refractor","Electro-Static Signatures","1:2684"],
+  ["Electro-Static Signatures Black Eclipse Refractor","Electro-Static Signatures","1:5296"],
+  ["Electro-Static Signatures Red Flare Refractor","Electro-Static Signatures","1:10664"],
+  ["Electro-Static Signatures SuperFractor","Electro-Static Signatures","1:52960"],
+  ["First Flight Signatures Refractor","First Flight Signatures","1:678"],
+  ["First Flight Signatures Gold Interstellar Refractor","First Flight Signatures","1:1689"],
+  ["First Flight Signatures Orange Galactic Refractor","First Flight Signatures","1:2204"],
+  ["First Flight Signatures Black Eclipse Refractor","First Flight Signatures","1:5479"],
+  ["First Flight Signatures Red Flare Refractor","First Flight Signatures","1:10958"],
+  ["First Flight Signatures SuperFractor","First Flight Signatures","1:54787"],
+  ["Cosmic Chrome Autograph Variation II Refractor","Cosmic Chrome Autograph Variation II","1:31776"],
+  ["Cosmic Chrome Autograph Variation II Orange Galactic Refractor","Cosmic Chrome Autograph Variation II","1:31776"],
+  ["Cosmic Chrome Autograph Variation II Black Eclipse Refractor","Cosmic Chrome Autograph Variation II","1:79440"],
+  ["Cosmic Chrome Autograph Variation II Red Flare Refractor","Cosmic Chrome Autograph Variation II","1:158880"],
+  ["Cosmic Chrome Autograph Variation II SuperFractor","Cosmic Chrome Autograph Variation II","1:794400"]
+];
+
+const PARALLELS = [
+  ["Base","linear-gradient(135deg,#3a4778,#1a2040)","3:1"],
+  ["Refractor","linear-gradient(135deg,#e8ecff,#9ba8d4,#e8ecff)","1:10"],
+  ["Nucleus","linear-gradient(135deg,#7accff,#3a6ed6)","1:20"],
+  ["Aqua Equinox","linear-gradient(135deg,#5cffd1,#1ba390)","1:42"],
+  ["Purple Nebula","linear-gradient(135deg,#c79bff,#5e2a9e)","1:56"],
+  ["Blue Moon","linear-gradient(135deg,#6a8dff,#1f2d8a)","1:85"],
+  ["Green Space Dust","linear-gradient(135deg,#7cff8a,#1a8f3a)","1:111"],
+  ["White Hole","linear-gradient(135deg,#ffffff,#a0a8c4)","1:126"],
+  ["Gold Interstellar","linear-gradient(135deg,#ffe082,#b48a1a)","1:167"],
+  ["Orange Galactic","linear-gradient(135deg,#ffb061,#cc5a14)","1:333"],
+  ["FDI 1","linear-gradient(135deg,#d9b3ff,#7a4ac4)","1:662"],
+  ["Lunar","linear-gradient(135deg,#d0d4e2,#5a6080)","1:764"],
+  ["Black Eclipse","linear-gradient(135deg,#1a1a2a,#000000)","1:832"],
+  ["Red Flare","linear-gradient(135deg,#ff6a6a,#a01020)","1:1664"],
+  ["SuperFractor","linear-gradient(90deg,#c5e8ff,#b388ff,#56c3ff,#5cffb1,#ffe066,#ff8a3d,#ff3d5e)","1:8319"]
+];
+
+/* ============================================================
+   TEAM INDEX
+   ============================================================ */
+
+function slugify(s){
+  return s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+}
+
+function buildTeamIndex(){
+  const teams = {};
+  function ensure(t){
+    if(!teams[t]) teams[t] = { name:t, slug:slugify(t), base:[], inserts:[], autos:[] };
+    return teams[t];
+  }
+  BASE.forEach(c=>{
+    ensure(c.team).base.push({n:c.n,name:c.name,r:c.r,series:c.series});
+  });
+  INSERTS.forEach(s=>{
+    if(s.isPursuit){
+      s.subjects.forEach((subj,i)=>{
+        const [name,team,r] = subj;
+        const t = ensure(team);
+        // create one entry per planetary tier
+        s.tiers.forEach(([planet,code,odds])=>{
+          t.inserts.push({
+            insertName:`${s.name} · ${planet}`,
+            insertKey:s.key,
+            code:s.code,
+            id:`${code}-${i+1}`,
+            name, r:!!r,
+            odds
+          });
+        });
+      });
+    } else {
+      s.cards.forEach(([id,name,team,r])=>{
+        ensure(team).inserts.push({
+          insertName:s.name, insertKey:s.key, code:s.code,
+          id, name, r:!!r, odds:s.odds
+        });
+      });
+    }
+  });
+  AUTOS.forEach(s=>{
+    s.cards.forEach(([id,name,team,r])=>{
+      ensure(team).autos.push({
+        autoName:s.name, autoKey:s.key, code:s.code,
+        id, name, r:!!r, ladder:s.ladder
+      });
+    });
+  });
+  // sort each team's lists
+  Object.values(teams).forEach(t=>{
+    t.base.sort((a,b)=>a.n-b.n);
+    t.inserts.sort((a,b)=>a.insertName.localeCompare(b.insertName) || a.id.localeCompare(b.id));
+    t.autos.sort((a,b)=>a.autoName.localeCompare(b.autoName) || a.id.localeCompare(b.id));
+    t.total = t.base.length + t.inserts.length + t.autos.length;
+  });
+  return teams;
+}
+
+const TEAM_INDEX = buildTeamIndex();
+const TEAMS_SORTED = Object.values(TEAM_INDEX).sort((a,b)=>a.name.localeCompare(b.name));
+const TOTAL_CARDS = Object.values(TEAM_INDEX).reduce((s,t)=>s+t.total,0);
+
+/* ============================================================
+   ROUTER + VIEWS
+   ============================================================ */
+
+const app = document.getElementById("app");
+const navEl = document.getElementById("nav");
+
+function setNavActive(routeName){
+  navEl.querySelectorAll("a").forEach(a=>{
+    a.classList.toggle("active", a.dataset.route===routeName);
+  });
+}
+
+function parseHash(){
+  const h = location.hash.replace(/^#/,"") || "/";
+  const parts = h.split("/").filter(Boolean);
+  return { path: "/" + parts.join("/"), parts };
+}
+
+function navigate(){
+  const { parts } = parseHash();
+  app.innerHTML = "";
+  app.scrollTop = 0;
+  window.scrollTo({top:0, behavior:"instant"});
+  if(parts.length===0) return renderHome();
+  if(parts[0]==="team" && parts[1]) return renderTeam(parts[1]);
+  if(parts[0]==="base") return renderBase();
+  if(parts[0]==="inserts") return renderInserts(parts[1]);
+  if(parts[0]==="autographs") return renderAutos(parts[1]);
+  if(parts[0]==="odds") return renderOdds();
+  if(parts[0]==="parallels") return renderParallels();
+  renderHome();
+}
+
+window.addEventListener("hashchange", navigate);
+
+/* ---- Home ---- */
+function renderHome(){
+  setNavActive("home");
+  const baseTotal = BASE.length;
+  const insertTotal = Object.values(TEAM_INDEX).reduce((s,t)=>s+t.inserts.length,0);
+  const autoTotal = Object.values(TEAM_INDEX).reduce((s,t)=>s+t.autos.length,0);
+  const rookieTotal = BASE.filter(c=>c.r).length;
+
+  app.innerHTML = `
+    <section class="hero view">
+      <span class="eyebrow">2025 – 26 Release · Hobby Configuration</span>
+      <h1 class="title">
+        Topps <span class="chrome">Cosmic</span><br>
+        <span class="rainbow">Chrome</span> Basketball
+      </h1>
+      <p class="lede">
+        The complete checklist and pull rates for the 2025-26 Topps Cosmic Chrome Basketball release.
+        Browse by team to see every base card, insert, and autograph for your franchise.
+      </p>
+      <div class="stat-row">
+        <div class="stat"><div class="stat-num">${TOTAL_CARDS.toLocaleString()}</div><div class="stat-label">Total Cards</div></div>
+        <div class="stat"><div class="stat-num">30</div><div class="stat-label">Teams</div></div>
+        <div class="stat"><div class="stat-num">${baseTotal}</div><div class="stat-label">Base Cards</div></div>
+        <div class="stat"><div class="stat-num">${insertTotal}</div><div class="stat-label">Insert Cards</div></div>
+        <div class="stat"><div class="stat-num">${autoTotal}</div><div class="stat-label">Autographs</div></div>
+        <div class="stat"><div class="stat-num">${rookieTotal}</div><div class="stat-label">Base Rookies</div></div>
+      </div>
+    </section>
+
+    <section class="view">
+      <div class="section-head">
+        <div>
+          <div class="label">01 / Explore by team</div>
+          <h2>Every franchise, every card</h2>
+        </div>
+        <div class="meta">${TEAMS_SORTED.length} teams · ${TOTAL_CARDS} cards</div>
+      </div>
+      <div class="team-grid">
+        ${TEAMS_SORTED.map(t=>`
+          <a href="#/team/${t.slug}" class="team-tile">
+            <div class="team-tile-top">
+              <div class="team-name">${t.name}</div>
+              <div class="team-count">
+                <div class="team-count-num">${t.total}</div>
+                <span class="team-count-label">cards in set</span>
+              </div>
+            </div>
+            <div class="team-breakdown">
+              <span class="seg base">${t.base.length} Base</span>
+              ${t.inserts.length?`<span class="sep">·</span><span class="seg inserts">${t.inserts.length} Inserts</span>`:""}
+              ${t.autos.length?`<span class="sep">·</span><span class="seg autos">${t.autos.length} Autos</span>`:""}
+            </div>
+          </a>
+        `).join("")}
+      </div>
+    </section>
+
+    <section class="view">
+      <div class="section-head">
+        <div>
+          <div class="label">02 / Explore by set</div>
+          <h2>Browse the product</h2>
+        </div>
+        <div class="meta">Checklist, inserts, autos, odds</div>
+      </div>
+      <div class="section-nav">
+        <a href="#/base" class="section-link">
+          <div class="sl-label">Base set</div>
+          <div class="sl-title">200 Base Cards</div>
+          <div class="sl-meta">Series I + II · search & filter</div>
+          <div class="sl-arrow">→</div>
+        </a>
+        <a href="#/inserts" class="section-link">
+          <div class="sl-label">Inserts</div>
+          <div class="sl-title">11 Insert Sets</div>
+          <div class="sl-meta">Galaxy Greats → Planetary Pursuit</div>
+          <div class="sl-arrow">→</div>
+        </a>
+        <a href="#/autographs" class="section-link">
+          <div class="sl-label">Autographs</div>
+          <div class="sl-title">6 Signed Sets</div>
+          <div class="sl-meta">Hardest hits in the box</div>
+          <div class="sl-arrow">→</div>
+        </a>
+        <a href="#/odds" class="section-link">
+          <div class="sl-label">Pull rates</div>
+          <div class="sl-title">Hobby Odds</div>
+          <div class="sl-meta">Every parallel, sortable</div>
+          <div class="sl-arrow">→</div>
+        </a>
+        <a href="#/parallels" class="section-link">
+          <div class="sl-label">Parallels</div>
+          <div class="sl-title">Refractor Ladder</div>
+          <div class="sl-meta">15 tiers · brightest → rarest</div>
+          <div class="sl-arrow">→</div>
+        </a>
+      </div>
+    </section>
+  `;
+}
+
+/* ---- Team detail ---- */
+function renderTeam(slug){
+  setNavActive("home");
+  const t = TEAMS_SORTED.find(x=>x.slug===slug);
+  if(!t){
+    app.innerHTML = `<div class="empty view">Team not found. <a href="#/" style="color:var(--text-dim)">← Back to teams</a></div>`;
+    return;
+  }
+  app.innerHTML = `
+    <div class="view">
+      <div class="crumb"><a href="#/">← All teams</a></div>
+      <header class="team-hero">
+        <h1>${t.name}</h1>
+        <span class="team-pill">${t.total} cards · ${t.base.length} base · ${t.inserts.length} inserts · ${t.autos.length} autos</span>
+      </header>
+
+      ${t.base.length ? `
+      <section class="team-section">
+        <h3><span class="cat-dot base"></span> Base <span class="cat-count">${t.base.length} cards</span></h3>
+        <div class="row-list">
+          ${t.base.map(c=>`
+            <div class="row">
+              <div class="num">#${String(c.n).padStart(3,"0")}</div>
+              <div class="name">${c.name}${c.r?'<span class="rc">RC</span>':''}</div>
+              <div class="meta">${c.series===1?"Series I":"Series II"}</div>
+            </div>`).join("")}
+        </div>
+      </section>` : ""}
+
+      ${t.inserts.length ? `
+      <section class="team-section">
+        <h3><span class="cat-dot inserts"></span> Inserts <span class="cat-count">${t.inserts.length} cards</span></h3>
+        <div class="row-list">
+          ${t.inserts.map(c=>`
+            <div class="row">
+              <div class="num">${c.id}</div>
+              <div class="name">${c.name}${c.r?'<span class="rc">RC</span>':''}</div>
+              <div class="meta">${c.insertName}</div>
+            </div>`).join("")}
+        </div>
+      </section>` : ""}
+
+      ${t.autos.length ? `
+      <section class="team-section">
+        <h3><span class="cat-dot autos"></span> Autographs <span class="cat-count">${t.autos.length} cards</span></h3>
+        <div class="row-list">
+          ${t.autos.map(c=>`
+            <div class="row">
+              <div class="num">${c.id}</div>
+              <div class="name">${c.name}${c.r?'<span class="rc">RC</span>':''}</div>
+              <div class="meta">${c.autoName}</div>
+            </div>`).join("")}
+        </div>
+      </section>` : ""}
+    </div>
+  `;
+}
+
+/* ---- Base ---- */
+let baseState = { q:"", filter:"all", view:"grid" };
+
+function renderBase(){
+  setNavActive("base");
+  app.innerHTML = `
+    <div class="view">
+      <div class="crumb"><a href="#/">← Home</a></div>
+      <div class="section-head">
+        <div>
+          <div class="label">Base Set</div>
+          <h2>The 200-card base checklist</h2>
+        </div>
+        <div class="meta">3:1 hobby pull · Series I + II</div>
+      </div>
+
+      <div class="toolbar">
+        <label class="search">
+          <input type="text" id="baseSearch" placeholder="Search player, team, or card number…" autocomplete="off" value="${baseState.q.replace(/"/g,"&quot;")}">
+        </label>
+        <div class="toggle-group" id="baseFilter">
+          <button data-f="all" class="${baseState.filter==='all'?'active':''}">All 200</button>
+          <button data-f="1" class="${baseState.filter==='1'?'active':''}">Series I</button>
+          <button data-f="2" class="${baseState.filter==='2'?'active':''}">Series II</button>
+          <button data-f="rc" class="${baseState.filter==='rc'?'active':''}">Rookies</button>
+        </div>
+        <div class="toggle-group" id="baseViewToggle">
+          <button data-v="grid" class="${baseState.view==='grid'?'active':''}">Grid</button>
+          <button data-v="table" class="${baseState.view==='table'?'active':''}">Table</button>
+        </div>
+      </div>
+
+      <div id="baseResults"></div>
+    </div>
+  `;
+
+  function renderBaseResults(){
+    const q = baseState.q.toLowerCase().trim();
+    let list = BASE.slice();
+    if(baseState.filter==="1") list = list.filter(c=>c.series===1);
+    else if(baseState.filter==="2") list = list.filter(c=>c.series===2);
+    else if(baseState.filter==="rc") list = list.filter(c=>c.r);
+    if(q){
+      list = list.filter(c=>
+        c.name.toLowerCase().includes(q) ||
+        c.team.toLowerCase().includes(q) ||
+        String(c.n).includes(q)
+      );
+    }
+    const host = document.getElementById("baseResults");
+    if(!list.length){
+      host.innerHTML = `<div class="empty">No cards match "${baseState.q}"</div>`;
+      return;
+    }
+    if(baseState.view==="grid"){
+      host.innerHTML = `<div class="card-grid">${list.map(c=>`
+        <div class="card ${c.r?'rookie':''}">
+          <div class="card-num">#${String(c.n).padStart(3,'0')}</div>
+          <div class="card-name">${c.name}</div>
+          <div class="card-team">${c.team}</div>
+          ${c.r?'<span class="rc-badge">RC</span>':''}
+        </div>`).join("")}</div>`;
+    } else {
+      host.innerHTML = `<div class="table-wrap"><table>
+        <thead><tr><th style="width:60px">#</th><th>Player</th><th>Team</th><th style="width:90px">Status</th></tr></thead>
+        <tbody>${list.map(c=>`
+          <tr>
+            <td class="mono">${String(c.n).padStart(3,'0')}</td>
+            <td><strong>${c.name}</strong>${c.r?'<span class="rc-badge" style="position:static;margin-left:8px">RC</span>':''}</td>
+            <td class="team-cell">${c.team}</td>
+            <td class="mono">${c.r?"Rookie":c.series===1?"Series I":"Series II"}</td>
+          </tr>`).join("")}</tbody></table></div>`;
+    }
+  }
+  renderBaseResults();
+
+  document.getElementById("baseSearch").addEventListener("input", e=>{
+    baseState.q = e.target.value; renderBaseResults();
+  });
+  document.querySelectorAll("#baseFilter button").forEach(b=>b.addEventListener("click",()=>{
+    document.querySelectorAll("#baseFilter button").forEach(x=>x.classList.remove("active"));
+    b.classList.add("active");
+    baseState.filter = b.dataset.f; renderBaseResults();
+  }));
+  document.querySelectorAll("#baseViewToggle button").forEach(b=>b.addEventListener("click",()=>{
+    document.querySelectorAll("#baseViewToggle button").forEach(x=>x.classList.remove("active"));
+    b.classList.add("active");
+    baseState.view = b.dataset.v; renderBaseResults();
+  }));
+}
+
+/* ---- Inserts ---- */
+function renderInserts(key){
+  setNavActive("inserts");
+  const current = key && INSERTS.find(s=>s.key===key) ? key : INSERTS[0].key;
+  const s = INSERTS.find(x=>x.key===current);
+
+  let body = "";
+  if(s.isPursuit){
+    body = `
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px">
+        ${s.tiers.map(([planet,code,odds])=>`
+          <span style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:99px;background:var(--surface);border:1px solid var(--line);color:var(--text-dim);font-size:12px;font-weight:500;">
+            ${planet} <span style="color:var(--text-faint);font-family:'JetBrains Mono',monospace;font-size:10px">${odds}</span>
+          </span>`).join("")}
+      </div>
+      <div class="card-grid">
+        ${s.subjects.map(([name,team,r],i)=>`
+          <div class="card ${r?'rookie':''}">
+            <div class="card-num">${s.code} · ${String(i+1).padStart(2,"0")}</div>
+            <div class="card-name">${name}</div>
+            <div class="card-team">${team} · all 10 tiers</div>
+            ${r?'<span class="rc-badge">RC</span>':''}
+          </div>`).join("")}
+      </div>`;
+  } else {
+    body = `<div class="card-grid">${s.cards.map(([id,name,team,r])=>`
+      <div class="card ${r?'rookie':''}">
+        <div class="card-num">${id}</div>
+        <div class="card-name">${name}</div>
+        <div class="card-team">${team}</div>
+        ${r?'<span class="rc-badge">RC</span>':''}
+      </div>`).join("")}</div>`;
+  }
+
+  app.innerHTML = `
+    <div class="view">
+      <div class="crumb"><a href="#/">← Home</a></div>
+      <div class="section-head">
+        <div>
+          <div class="label">Inserts</div>
+          <h2>Eleven sets across the cosmos</h2>
+        </div>
+        <div class="meta">From Galaxy Greats to Planetary Pursuit</div>
+      </div>
+      <div class="tabs">${INSERTS.map(x=>{
+        const count = x.isPursuit ? x.subjects.length*x.tiers.length : x.cards.length;
+        return `<a href="#/inserts/${x.key}" class="tab ${x.key===current?'active':''}">${x.name}<span class="badge">${count}</span></a>`;
+      }).join("")}</div>
+      <div class="insert-header">
+        <div>
+          <h3>${s.name}</h3>
+          <div class="code">${s.code} · ${s.blurb}</div>
+        </div>
+        <div class="odds-pill">Base odds · ${s.odds}</div>
+      </div>
+      ${body}
+    </div>
+  `;
+}
+
+/* ---- Autographs ---- */
+function renderAutos(key){
+  setNavActive("autographs");
+  const current = key && AUTOS.find(s=>s.key===key) ? key : AUTOS[0].key;
+  const s = AUTOS.find(x=>x.key===current);
+
+  app.innerHTML = `
+    <div class="view">
+      <div class="crumb"><a href="#/">← Home</a></div>
+      <div class="section-head">
+        <div>
+          <div class="label">Autographs</div>
+          <h2>Six signed sets, hardest hits in the box</h2>
+        </div>
+        <div class="meta">Refractor → SuperFractor ladders</div>
+      </div>
+      <div class="tabs">${AUTOS.map(x=>`
+        <a href="#/autographs/${x.key}" class="tab ${x.key===current?'active':''}">${x.name}<span class="badge">${x.cards.length}</span></a>
+      `).join("")}</div>
+      <div class="insert-header">
+        <div>
+          <h3>${s.name}</h3>
+          <div class="code">${s.code} · ${s.cards.length} signers</div>
+        </div>
+        <div class="odds-pill">${s.ladder}</div>
+      </div>
+      <div class="card-grid">${s.cards.map(([id,name,team,r])=>`
+        <div class="card ${r?'rookie':''}">
+          <div class="card-num">${id}</div>
+          <div class="card-name">${name}</div>
+          <div class="card-team">${team}</div>
+          ${r?'<span class="rc-badge">RC</span>':''}
+        </div>`).join("")}
+      </div>
+    </div>
+  `;
+}
+
+/* ---- Odds ---- */
+let oddsState = { q:"", sort:"rate", asc:true };
+
+function renderOdds(){
+  setNavActive("odds");
+  app.innerHTML = `
+    <div class="view">
+      <div class="crumb"><a href="#/">← Home</a></div>
+      <div class="section-head">
+        <div>
+          <div class="label">Pull Rates</div>
+          <h2>Every hobby odd, sortable</h2>
+        </div>
+        <div class="meta">Click any column header to sort</div>
+      </div>
+      <div class="toolbar">
+        <label class="search">
+          <input type="text" id="oddsSearch" placeholder="Search by set or parallel name…" autocomplete="off">
+        </label>
+      </div>
+      <div class="table-wrap">
+        <table id="oddsTable">
+          <thead>
+            <tr>
+              <th data-sort="card">Card / Parallel</th>
+              <th data-sort="set">Set</th>
+              <th data-sort="rate">Hobby Odds</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  `;
+
+  function parseOdds(s){
+    const m = s.replace(/,/g,"").match(/(\d+)\s*:\s*(\d+)/);
+    if(!m) return 0;
+    const a = parseInt(m[1],10), b = parseInt(m[2],10);
+    return a===1 ? b : b/a;
+  }
+  function renderOddsRows(){
+    const q = oddsState.q.toLowerCase().trim();
+    let list = ODDS.slice();
+    if(q) list = list.filter(([c,s])=>c.toLowerCase().includes(q)||s.toLowerCase().includes(q));
+    const dir = oddsState.asc?1:-1;
+    list.sort((a,b)=>{
+      if(oddsState.sort==="card") return a[0].localeCompare(b[0])*dir;
+      if(oddsState.sort==="set") return a[1].localeCompare(b[1])*dir;
+      return (parseOdds(a[2])-parseOdds(b[2]))*dir;
+    });
+    document.querySelector("#oddsTable tbody").innerHTML = list.map(([c,s,o])=>`
+      <tr>
+        <td><strong>${c}</strong></td>
+        <td class="team-cell">${s}</td>
+        <td class="mono">${o}</td>
+      </tr>`).join("");
+    document.querySelectorAll("#oddsTable th").forEach(th=>{
+      th.classList.remove("sorted","asc");
+      if(th.dataset.sort===oddsState.sort){
+        th.classList.add("sorted");
+        if(oddsState.asc) th.classList.add("asc");
+      }
+    });
+  }
+  renderOddsRows();
+  document.getElementById("oddsSearch").addEventListener("input", e=>{
+    oddsState.q = e.target.value; renderOddsRows();
+  });
+  document.querySelectorAll("#oddsTable th").forEach(th=>th.addEventListener("click",()=>{
+    if(oddsState.sort===th.dataset.sort) oddsState.asc = !oddsState.asc;
+    else { oddsState.sort = th.dataset.sort; oddsState.asc = true; }
+    renderOddsRows();
+  }));
+}
+
+/* ---- Parallels ---- */
+function renderParallels(){
+  setNavActive("parallels");
+  app.innerHTML = `
+    <div class="view">
+      <div class="crumb"><a href="#/">← Home</a></div>
+      <div class="section-head">
+        <div>
+          <div class="label">The Refractor Ladder</div>
+          <h2>Base set parallels, brightest to rarest</h2>
+        </div>
+        <div class="meta">Hobby pull rates · base card layer</div>
+      </div>
+      <div class="parallel-grid">
+        ${PARALLELS.map(([name,bg,odds])=>`
+          <div class="swatch">
+            <div class="swatch-color" style="background:${bg}"></div>
+            <div class="swatch-name">${name}</div>
+            <div class="swatch-odds">${odds}</div>
+          </div>`).join("")}
+      </div>
+    </div>
+  `;
+}
+
+/* ---- Init ---- */
+navigate();
+</script>
+</body>
+</html>
